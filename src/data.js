@@ -4,7 +4,9 @@
 
 // ⚠ PLACEHOLDER: Maha Shivaratri 2027 is expected on 6 March 2027. Confirm before launch.
 export const EVENT_START = '2027-03-06T21:00:00+05:30'
-export const CONTACT_EMAIL = 'hello@mahashivarathri.lk' // ⚠ PLACEHOLDER – replace with the real inbox
+export const CONTACT_EMAIL = 'hello@mahashivarathri.lk' // ⚠ PLACEHOLDER → replace with the real inbox
+
+export const GENRES = ['Hip-hop', 'EDM', 'Rock', 'Carnatic fusion', 'Gaana', 'Parai', 'Techno', 'Folk']
 
 export const STATS = [
   { value: 9, suffix: ' hrs', label: 'Sacred night · 9 PM → 6 AM' },
@@ -127,13 +129,13 @@ export const ZONES = [
     tags: ['Ticketing', 'Welcome', 'Lamp path'] },
   { id: 'puja', n: 2, name: 'Shiva Puja Sanctum', ta: 'சிவ பூஜை மண்டபம்', pos: [-3, 0, -14], cam: [12, 9, 10],
     desc: 'A pillared mandapam around a luminous Shivalingam, ringed by oil lamps. Home to the abhishekam and priest-led devotion from 9 PM.',
-    tags: ['9 PM – 1 AM', 'Abhishekam', 'Mantra chanting'] },
+    tags: ['9 PM → 1 AM', 'Abhishekam', 'Mantra chanting'] },
   { id: 'crowd', n: 3, name: 'Devotee Arena', ta: 'பக்தர் அரங்கு', pos: [-5, 0, 0], cam: [10, 12, 16],
     desc: 'Open-air gathering ground for thousands · sit for the puja, stand for the music. Designed with clear aisles and sightlines to the main stage.',
     tags: ['Open-air', 'All night', 'Accessible aisles'] },
   { id: 'main', n: 4, name: 'Main Stage · Trishul', ta: 'பிரதான மேடை', pos: [-17, 0, 0], cam: [8, 10, 16],
     desc: 'The flagship stage crowned with a monumental trishul: PA, moving-head lighting, LED visuals and the full 14-piece live band.',
-    tags: ['1 AM – 5 AM', 'Live band', 'LED + lasers'] },
+    tags: ['1 AM → 5 AM', 'Live band', 'LED + lasers'] },
   { id: 'dance', n: 5, name: 'Natanam Dance Stage', ta: 'நடன மேடை', pos: [-4, 0, 14], cam: [10, 8, 28],
     desc: 'A circular platform ringed in light for Bharatanatyam, Shiva Thandava and contemporary pieces, staged between music sets.',
     tags: ['5 dance forms', 'Between sets'] },
@@ -145,13 +147,13 @@ export const ZONES = [
     tags: ['Sponsors', 'Hospitality'] },
   { id: 'sunrise', n: 8, name: 'Surya Namaskar Shore', ta: 'சூரிய நமஸ்கார கரை', pos: [15, 0, 2], cam: [-24, 13, 14],
     desc: 'At 5 AM the whole festival walks to the sea. Hundreds of mats face the east for guided Surya Namaskar as the sun rises over the Bay of Trincomalee.',
-    tags: ['5 AM – 6 AM', 'Sunrise', 'Guided practice'] },
+    tags: ['5 AM → 6 AM', 'Sunrise', 'Guided practice'] },
 ]
 
 export const PILLARS = [
-  { icon: '🔱', title: 'Heritage', text: 'A celebration of Tamil devotional arts · Bharatanatyam, bhajan, carnatic and folk traditions · passed on to a new generation.' },
-  { icon: '🎶', title: 'Live Music', text: 'A 14-piece live band, eight vocalists and international guests moving from sacred chants to techno & rock devotionals.' },
-  { icon: '🌅', title: 'Sacred Place', text: 'Held in Trincomalee, the ancient port of the Koneswaram temple, with a finale facing the sunrise over the sea.' },
+  { icon: '🔱', title: 'Tamil roots', text: 'A celebration of Tamil devotional arts · Bharatanatyam, bhajan, carnatic and folk traditions · passed on to a new generation.' },
+  { icon: '🎶', title: 'Future sound', text: 'A 14-piece live band, eight vocalists and international guests moving from sacred chants to techno & rock devotionals.' },
+  { icon: '🌅', title: 'By the sea', text: 'Held in Trincomalee, the ancient port of the Koneswaram temple, with a finale facing the sunrise over the sea.' },
   { icon: '🤝', title: 'Community', text: 'A stage for Tamil musicians, dancers and artists · and a night that brings communities together in devotion.' },
 ]
 

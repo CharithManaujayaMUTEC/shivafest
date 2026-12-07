@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { startMusic, stopMusic } from '../audio.js'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { EVENT_START, NAV } from '../data.js'
 import { Embers } from './Common.jsx'
@@ -23,7 +24,7 @@ export function Nav() {
   const go = (id) => { setOpen(false); goto(id) }
   return (
     <header className={`nav ${solid ? 'solid' : ''}`}>
-      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>ॐ</span> MAHA SHIVA RATHI</button>
+      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>ௐ</span> MAHA SHIVA RATHI</button>
       <nav className={open ? 'open' : ''}>
         {NAV.map(([id, label]) => (<button key={id} onClick={() => go(id)}>{t(label)}</button>))}
       </nav>
@@ -43,7 +44,7 @@ export default function Hero({ onReady }) {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25])
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
   const lift = useTransform(scrollYProgress, [0, 1], [0, -120])
-  const toggle = () => { const v = vid.current; v.muted = !v.muted; setMuted(v.muted); if (!v.muted) v.play() }
+  const toggle = () => { if (muted) { startMusic(); setMuted(false) } else { stopMusic(); setMuted(true) } }
   return (
     <section className="hero" ref={ref} id="top">
       <motion.div className="hero-media" style={{ scale }}>
@@ -59,7 +60,8 @@ export default function Hero({ onReady }) {
           <span className="h1-ta">மகா சிவராத்திரி</span>
           <span className="h1-en">MAHA <em>SHIVA</em> RATHI</span>
         </motion.h1>
-        <motion.p className="hero-date" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}><b>{t('6 March 2027')}</b><i />{t('Doors 9 PM')}</motion.p>
+        <motion.p className="hero-date" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}><b>{t('6 March 2027')}</b><span>{t('Doors 9 PM')}</span></motion.p>
+        <motion.p className="tagline" initial={{ opacity: 0, rotate: -6 }} animate={{ opacity: 1, rotate: -1.5 }} transition={{ delay: 3, duration: 0.8 }}>{t('Tamil roots. Future sound.')}</motion.p>
         <motion.div className="cd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.3, duration: 1 }}>
           {cd.map(([l, v]) => (<div key={l}><b>{String(v).padStart(2, '0')}</b><small>{t(l)}</small></div>))}
         </motion.div>
@@ -69,7 +71,7 @@ export default function Hero({ onReady }) {
         </motion.div>
       </motion.div>
       <button className="sound" onClick={toggle} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
-        <span className={`eq ${muted ? '' : 'on'}`}><i /><i /><i /><i /></span>{t(muted ? 'Sound off' : 'Sound on')}
+        <span className={`eq ${muted ? '' : 'on'}`}><i /><i /><i /><i /></span>{t(muted ? 'Play the vibe' : 'Pause')}
       </button>
       <div className="scroll-cue"><span />{t('Scroll')}</div>
     </section>
@@ -78,7 +80,7 @@ export default function Hero({ onReady }) {
 
 export function Marquee() {
   const { t } = useLang()
-  const w = ['ஓம் நமசிவாய', 'Live Music', 'Bharatanatyam', 'Surya Namaskar', 'Shiva Thandava', 'Trincomalee', 'Devotion', 'Tamil Heritage', 'Techno & Rock', 'Sunrise']
+  const w = ['தமிழ்', 'Hip-hop', 'Live band', 'Parai', 'EDM', 'Bharatanatyam', 'Rock', 'Trincomalee', 'Carnatic fusion', 'Sunrise']
   return (
     <div className="marquee" aria-hidden>
       <div className="track">{[...w, ...w, ...w].map((x, i) => (<span key={i}>{t(x)}<i>✦</i></span>))}</div>

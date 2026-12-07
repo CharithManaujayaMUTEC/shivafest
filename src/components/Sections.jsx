@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { Reveal, SectionTitle, Counter, Tilt } from './Common.jsx'
 import { goto } from './Hero.jsx'
 import { useLang } from '../i18n.jsx'
-import { STATS, PILLARS, PHASES, INSTRUMENTALISTS, LINEUP_GROUPS, DANCES, TIERS, WHY, ROLES, CONTACT_EMAIL } from '../data.js'
+import { STATS, PILLARS, PHASES, INSTRUMENTALISTS, LINEUP_GROUPS, DANCES, GENRES, TIERS, WHY, ROLES, CONTACT_EMAIL } from '../data.js'
 
 const Cosmos = lazy(() => import('../scene/Cosmos.jsx'))
 
@@ -18,7 +18,7 @@ export function About() {
         <div>
           <SectionTitle kicker="The vision" title="One night. *Nine hours.*" />
           <div className="pillars">
-            {PILLARS.map((p, i) => (<Reveal key={p.title} delay={0.1 * i} className="pillar glass"><span>{p.icon}</span><h4>{t(p.title)}</h4></Reveal>))}
+            {PILLARS.map((p, i) => (<Reveal key={p.title} delay={0.1 * i} className="pillar"><span>0{i + 1}</span><h4>{t(p.title)}</h4></Reveal>))}
           </div>
         </div>
         <div className="cosmos">{inView && <Suspense fallback={null}><Cosmos /></Suspense>}</div>
@@ -31,7 +31,7 @@ export function About() {
 }
 
 /* ───────────── Programme ───────────── */
-const fmtRange = (a, b) => { const f = (h) => { const x = h % 24, ap = x >= 12 ? 'PM' : 'AM'; return `${x % 12 || 12} ${ap}` }; return `${f(a)} – ${f(b)}` }
+const fmtRange = (a, b) => { const f = (h) => { const x = h % 24, ap = x >= 12 ? 'PM' : 'AM'; return `${x % 12 || 12} ${ap}` }; return `${f(a)} → ${f(b)}` }
 
 export function Program() {
   const { t, tm } = useLang()
@@ -55,7 +55,7 @@ export function Program() {
                 <span className="ph-dot">{p.n}</span>
                 <span className="ph-time">{tm(fmtRange(p.from, p.to))}</span>
                 <span className="ph-title"><b>{t(p.title)}</b><em>{p.ta}</em></span>
-                <span className="ph-plus">{open === i ? '–' : '+'}</span>
+                <span className="ph-plus">+</span>
               </button>
               <motion.div className="ph-body" initial={false} animate={{ height: open === i ? 'auto' : 0, opacity: open === i ? 1 : 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
                 <ul>{p.items.map(([tt, d]) => (<li key={tt}><time>{tt}</time><span>{t(d)}</span></li>))}</ul>
@@ -76,6 +76,7 @@ export function Lineup() {
     <section id="lineup" className="section lineup">
       <div className="wrap">
         <SectionTitle kicker="Artists & performers" title="A band of *fourteen*" />
+        <Reveal><ul className="sounds">{GENRES.map((g) => <li key={g}>{t(g)}</li>)}</ul></Reveal>
         <div className="groups">
           {LINEUP_GROUPS.map((g, i) => (
             <Reveal key={g.id} delay={i * 0.08}><Tilt className="group glass"><b>{g.count ?? t('TBA')}</b><h4>{t(g.title)}</h4><em>{g.ta}</em></Tilt></Reveal>
@@ -196,8 +197,8 @@ export function Footer() {
   const { t } = useLang()
   return (
     <footer className="footer">
-      <div className="om-big">ॐ நம சிவாய</div>
-      <p>MAHA SHIVA RATHI · மகா சிவராத்திரி</p>
+      <div className="om-big">ௐ</div>
+      <p>MAHA SHIVA RATHI</p>
       <p className="muted">{t('A festival of Tamil music, dance & devotion · Trincomalee, Sri Lanka')}</p>
       <p className="muted small">© {new Date().getFullYear()} Maha Shiva Rathi. {t('All rights reserved.')}</p>
     </footer>

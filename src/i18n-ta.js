@@ -42,10 +42,10 @@ export default {
   'Vegetarian prasadam, tea, and local Trincomalee flavours for the all-night crowd, under strings of warm lights.': 'இரவு முழுவதும் கூடியிருப்போருக்கு சைவ பிரசாதம், தேநீர், திருகோணமலையின் உள்ளூர் சுவைகள் · அழகிய விளக்குச் சரங்களின் கீழ்.',
   'An elevated deck beside the main stage for sponsors, partners and special guests, with direct stage-side views.': 'ஆதரவாளர்கள், பங்காளிகள், சிறப்பு விருந்தினர்களுக்கான பிரதான மேடையருகே உயர்ந்த தளம்; மேடையை நேரடியாகப் பார்க்கலாம்.',
   'At 5 AM the whole festival walks to the sea. Hundreds of mats face the east for guided Surya Namaskar as the sun rises over the Bay of Trincomalee.': 'அதிகாலை 5 மணிக்கு விழா முழுவதும் கடலை நோக்கி நடக்கிறது. திருகோணமலை விரிகுடாவில் சூரியன் உதிக்கும்போது, கிழக்கு நோக்கிய நூற்றுக்கணக்கான பாய்களில் வழிகாட்டப்பட்ட சூரிய நமஸ்காரம்.',
-  'Ticketing': 'நுழைவுச்சீட்டு', 'Welcome': 'வரவேற்பு', 'Lamp path': 'தீபப் பாதை', '9 PM – 1 AM': 'இரவு 9 – அதிகாலை 1', 'Abhishekam': 'அபிஷேகம்', 'Mantra chanting': 'மந்திர ஜபம்',
-  'Open-air': 'திறந்தவெளி', 'All night': 'இரவு முழுவதும்', 'Accessible aisles': 'எளிதான நடைபாதைகள்', '1 AM – 5 AM': 'அதிகாலை 1 – 5', 'Live band': 'நேரடி இசைக்குழு', 'LED + lasers': 'LED + லேசர்',
+  'Ticketing': 'நுழைவுச்சீட்டு', 'Welcome': 'வரவேற்பு', 'Lamp path': 'தீபப் பாதை', '9 PM → 1 AM': 'இரவு 9 → அதிகாலை 1', 'Abhishekam': 'அபிஷேகம்', 'Mantra chanting': 'மந்திர ஜபம்',
+  'Open-air': 'திறந்தவெளி', 'All night': 'இரவு முழுவதும்', 'Accessible aisles': 'எளிதான நடைபாதைகள்', '1 AM → 5 AM': 'அதிகாலை 1 → 5', 'Live band': 'நேரடி இசைக்குழு', 'LED + lasers': 'LED + லேசர்',
   '5 dance forms': '5 நடன வடிவங்கள்', 'Between sets': 'பகுதிகளுக்கு இடையில்', 'Vegetarian': 'சைவம்', 'Local vendors': 'உள்ளூர் வியாபாரிகள்', 'Open all night': 'இரவு முழுவதும் திறந்திருக்கும்',
-  'Sponsors': 'ஆதரவாளர்கள்', 'Hospitality': 'உபசரிப்பு', '5 AM – 6 AM': 'அதிகாலை 5 – 6', 'Guided practice': 'வழிகாட்டப்பட்ட பயிற்சி',
+  'Sponsors': 'ஆதரவாளர்கள்', 'Hospitality': 'உபசரிப்பு', '5 AM → 6 AM': 'அதிகாலை 5 → 6', 'Guided practice': 'வழிகாட்டப்பட்ட பயிற்சி',
 
   // programme
   'Programme · 9 PM → 6 AM': 'நிகழ்ச்சி நிரல் · இரவு 9 → அதிகாலை 6',
@@ -84,7 +84,7 @@ export default {
   'Vocalists': 'பாடகர்கள்', 'Main vocal team · Tamil, Hindi & Sinhala devotionals': 'முதன்மைப் பாடகர் குழு · தமிழ், இந்தி & சிங்கள பக்திப் பாடல்கள்',
   'Indian Guest Artists': 'இந்தியச் சிறப்புக் கலைஞர்கள்', 'Featured performers from India': 'இந்தியாவிலிருந்து வரும் சிறப்புக் கலைஞர்கள்',
   'Console / DJ': 'கன்சோல் / டிஜே', 'Techno & rock set · to be announced': 'டெக்னோ & ராக் நிகழ்ச்சி · விரைவில் அறிவிக்கப்படும்', 'TBA': 'விரைவில்',
-  'The live band': 'நேரடி இசைக்குழு', 'Vocal team': 'பாடகர் குழு', '— names announced soon': '— பெயர்கள் விரைவில்', 'Vocalist': 'பாடகர்', 'Dance on stage': 'மேடையில் நடனம்',
+  'The live band': 'நேரடி இசைக்குழு', 'Vocal team': 'பாடகர் குழு', 'Vocalist': 'பாடகர்', 'Dance on stage': 'மேடையில் நடனம்',
   'Drums': 'டிரம்ஸ்', 'Percussion': 'தாள வாத்தியம்', 'Bass Guitar': 'பேஸ் கிட்டார்', 'Keyboards': 'கீபோர்ட்', 'Lead Guitar': 'லீட் கிட்டார்', 'Rhythm Guitar': 'ரிதம் கிட்டார்',
   'Flute': 'புல்லாங்குழல்', 'Violin': 'வயலின்', 'Sitar': 'சிதார்', 'Harmonium': 'ஹார்மோனியம்', 'To be announced': 'விரைவில் அறிவிக்கப்படும்',
   'Classical Indian Dance': 'பாரம்பரிய இந்திய நடனம்', 'Contemporary Shiva': 'நவீன சிவ நடனம்', 'Devotional Group Dance': 'பக்தி குழு நடனம்',
@@ -149,4 +149,7 @@ export default {
   'Dancers & choreographers': 'நடனக் கலைஞர்கள் & நடன அமைப்பாளர்கள்', 'DJ / console artist': 'டிஜே / கன்சோல் கலைஞர்',
   '6 March 2027': '2027 மார்ச் 6', 'Doors 9 PM': 'இரவு 9 மணிக்குத் திறப்பு',
   'One night. *Nine hours.*': 'ஓர் இரவு. *ஒன்பது மணி நேரம்.*', 'A band of *fourteen*': 'பதினான்கு பேர் கொண்ட *இசைக்குழு*', 'Back the *night*': 'இந்த *இரவை* ஆதரியுங்கள்', 'Join the *stage*': '*மேடையில்* இணையுங்கள்',
+  'Tamil roots. Future sound.': 'தமிழ் வேர்கள். எதிர்கால இசை.', 'Play the vibe': 'இசையை இயக்கு', 'Pause': 'நிறுத்து',
+  'Hip-hop': 'ஹிப்-ஹாப்', 'EDM': 'இடிஎம்', 'Rock': 'ராக்', 'Carnatic fusion': 'கர்நாடக ஃப்யூஷன்', 'Gaana': 'கானா', 'Parai': 'பறை', 'Techno': 'டெக்னோ', 'Folk': 'நாட்டுப்புறம்',
+  'Tamil roots': 'தமிழ் வேர்கள்', 'Future sound': 'எதிர்கால இசை', 'By the sea': 'கடலோரம்', 'தமிழ்': 'தமிழ்', 'Live band': 'நேரடி இசைக்குழு',
 }
