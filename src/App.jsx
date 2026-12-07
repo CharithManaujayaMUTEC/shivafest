@@ -14,7 +14,16 @@ export default function App() {
     let raf; const tick = (t) => { l.raf(t); raf = requestAnimationFrame(tick) }
     raf = requestAnimationFrame(tick)
     const t = setTimeout(() => setReady(true), 6000) // never block on a slow video
-    return () => { cancelAnimationFrame(raf); l.destroy(); clearTimeout(t); window.__lenis = null }
+    // magnetic buttons
+    const fine = window.matchMedia('(pointer:fine)').matches
+    const mv = (e) => {
+      const b = e.target.closest?.('.btn'); document.querySelectorAll('.btn.mag').forEach((x) => { if (x !== b) { x.classList.remove('mag'); x.style.setProperty('--tx', '0px'); x.style.setProperty('--ty', '0px') } })
+      if (!b) return
+      const r = b.getBoundingClientRect(); b.classList.add('mag')
+      b.style.setProperty('--tx', `${(e.clientX - r.left - r.width / 2) * 0.22}px`); b.style.setProperty('--ty', `${(e.clientY - r.top - r.height / 2) * 0.3}px`)
+    }
+    if (fine) window.addEventListener('pointermove', mv, { passive: true })
+    return () => { cancelAnimationFrame(raf); l.destroy(); clearTimeout(t); window.__lenis = null; window.removeEventListener('pointermove', mv) }
   }, [])
   return (
     <>

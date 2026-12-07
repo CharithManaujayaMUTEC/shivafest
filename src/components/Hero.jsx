@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { startMusic, stopMusic } from '../audio.js'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame } from 'framer-motion'
 import { EVENT_START, NAV } from '../data.js'
 import { Embers } from './Common.jsx'
 import { useLang } from '../i18n.jsx'
@@ -20,14 +20,24 @@ function useCountdown() {
 
 export function Nav() {
   const { t, lang, toggle } = useLang()
-  const [solid, setSolid] = useState(false), [open, setOpen] = useState(false)
-  useEffect(() => { const f = () => setSolid(window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f) }, [])
+  const [solid, setSolid] = useState(false), [open, setOpen] = useState(false), [hide, setHide] = useState(false), [on, setOn] = useState('')
+  const { scrollYProgress } = useScroll()
+  const prog = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
+  useEffect(() => {
+    let last = window.scrollY
+    const f = () => { const y = window.scrollY; setSolid(y > 60); setHide(y > 400 && y > last + 4 ? true : y < last - 4 ? false : (h) => h); last = y }
+    f(); window.addEventListener('scroll', f, { passive: true })
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el) })
+    return () => { window.removeEventListener('scroll', f); io.disconnect() }
+  }, [])
   const go = (id) => { setOpen(false); goto(id) }
   return (
-    <header className={`nav ${solid ? 'solid' : ''}`}>
+    <header className={`nav ${solid ? 'solid' : ''} ${hide && !open ? 'hide' : ''}`}>
+      <motion.div className="progress" style={{ scaleX: prog }} />
       <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span><Trishul size={22} color="#000" /></span> MAHA SHIVA RATHI</button>
       <nav className={open ? 'open' : ''}>
-        {NAV.map(([id, label]) => (<button key={id} onClick={() => go(id)}>{t(label)}</button>))}
+        {NAV.map(([id, label]) => (<button key={id} className={on === id ? 'on' : ''} onClick={() => go(id)}>{t(label)}</button>))}
       </nav>
       <button className="btn sm nav-cta" onClick={() => go('join')}>{t('Perform with us')}</button>
       <button className="lang" onClick={toggle} aria-label="Switch language / மொழி மாற்று" title="English / தமிழ்"><span className={lang === 'en' ? 'on' : ''}>EN</span><span className={lang === 'ta' ? 'on' : ''}>த</span></button>
@@ -59,7 +69,7 @@ export default function Hero({ onReady }) {
         </motion.p>
         <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.75, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>
           <span className="h1-ta">மகா சிவராத்திரி</span>
-          <span className="h1-en">MAHA <em>SHIVA</em> RATHI</span>
+          <span className="h1-en"><Letters words={[['MAHA'], ['SHIVA', true], ['RATHI']]} delay={2.85} /></span>
         </motion.h1>
         <motion.p className="hero-date" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}><b>{t('6 March 2027')}</b><span>{t('Doors 9 PM')}</span></motion.p>
         <motion.p className="tagline" initial={{ opacity: 0, rotate: -6 }} animate={{ opacity: 1, rotate: -1.5 }} transition={{ delay: 3, duration: 0.8 }}>{t('Tamil roots. Future sound.')}</motion.p>
@@ -79,12 +89,37 @@ export default function Hero({ onReady }) {
   )
 }
 
+function Letters({ words, delay = 0 }) {
+  let n = 0
+  return words.map(([w, hot], wi) => (
+    <Fragment key={wi}>
+      <span className="word">
+        {[...w].map((ch, i) => { const k = n++; const el = (
+          <motion.span key={i} className="ch" initial={{ y: '110%', rotate: 8, opacity: 0 }} animate={{ y: '0%', rotate: 0, opacity: 1 }} transition={{ delay: delay + k * 0.045, duration: 1, ease: [0.16, 1, 0.3, 1] }}>{ch}</motion.span>
+        ); return hot ? <em key={i}>{el}</em> : el })}
+      </span>
+      {wi < words.length - 1 && ' '}
+    </Fragment>
+  ))
+}
+
+// marquee whose speed and direction follow the scroll velocity
 export function Marquee() {
   const { t } = useLang()
   const w = ['தமிழ்', 'Hip-hop', 'Live band', 'Parai', 'EDM', 'Bharatanatyam', 'Rock', 'Trincomalee', 'Carnatic fusion', 'Sunrise']
+  const track = useRef(null), x = useMotionValue(0), dir = useRef(1)
+  useAnimationFrame((_, dt) => {
+    const el = track.current; if (!el) return
+    const v = window.__lenis?.velocity || 0
+    if (v > 0.5) dir.current = 1; else if (v < -0.5) dir.current = -1
+    const third = el.scrollWidth / 3
+    let nx = x.get() - dir.current * (dt / 1000) * (60 + Math.min(Math.abs(v) * 40, 900))
+    if (nx <= -third) nx += third; if (nx > 0) nx -= third
+    x.set(nx)
+  })
   return (
     <div className="marquee" aria-hidden>
-      <div className="track">{[...w, ...w, ...w].map((x, i) => (<span key={i}>{t(x)}<i>✦</i></span>))}</div>
+      <motion.div ref={track} className="track" style={{ x }}>{[...w, ...w, ...w].map((x, i) => (<span key={i}>{t(x)}<i>✦</i></span>))}</motion.div>
     </div>
   )
 }

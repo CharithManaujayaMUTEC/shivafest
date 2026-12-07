@@ -24,7 +24,7 @@ export function SectionTitle({ kicker, ta, title, center, bg }) {
     <Reveal className={`stitle ${center ? 'center' : ''}`}>
       {bg && <span className="bgword" aria-hidden>{bg}</span>}
       <span className="kicker">{t(kicker)}</span>
-      <h2>{rich(title)}</h2>
+      <motion.span className="h2-mask" initial="hide" whileInView="show" viewport={{ once: true, margin: '-40px' }}><motion.h2 variants={{ hide: { y: '105%' }, show: { y: '0%' } }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}>{rich(title)}</motion.h2></motion.span>
       {ta && <p className="ta">{ta}</p>}
     </Reveal>
   )

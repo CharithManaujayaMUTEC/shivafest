@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { useShared, rng, glowTexture, lerp } from './util.js'
 import { ZONES } from '../data.js'
 import { useLang } from '../i18n.jsx'
+import { isLow } from './quality.js'
 
 const C = (hex) => new THREE.Color(hex)
 
@@ -60,36 +61,138 @@ export function Sky() {
 }
 
 /* ───────────── Ground, beach, sea ───────────── */
+const waterMat = () => new THREE.ShaderMaterial({
+  uniforms: { uTime: { value: 0 }, uDeep: { value: C('#030b1a') }, uSky: { value: C('#03040b') }, uL: { value: new THREE.Vector3(-0.3, 0.8, -0.5).normalize() }, uLC: { value: C('#9db8ff') }, uFog: { value: C('#03040b') } },
+  vertexShader: /* glsl */`
+    uniform float uTime; varying vec3 vW; varying float vH; varying vec3 vN;
+    void main(){
+      vec3 p = position; float t = uTime;
+      float dx = cos(p.x * 0.18 + t * 0.9) * 0.0504 + cos((p.x + p.y) * 0.55 + t * 1.7) * 0.0385 + cos(p.x * 1.3 - t * 2.3) * 0.0325;
+      float dy = -sin(p.y * 0.22 + t * 0.7) * 0.0484 + cos((p.x + p.y) * 0.55 + t * 1.7) * 0.0385;
+      vN = normalize(vec3(-dx, 1.0, dy));
+      float h = sin(p.x * 0.18 + uTime * 0.9) * 0.28 + cos(p.y * 0.22 + uTime * 0.7) * 0.22 + sin((p.x + p.y) * 0.55 + uTime * 1.7) * 0.07 + sin(p.x * 1.3 - uTime * 2.3) * 0.025;
+      p.z += h; vH = h;
+      vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz;
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform float uTime; uniform vec3 uDeep, uSky, uL, uLC, uFog; varying vec3 vW; varying float vH; varying vec3 vN;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+    void main(){
+      vec3 n = normalize(vN + vec3(sin(vW.x * 2.1 + uTime * 1.3) * 0.05 + sin((vW.x + vW.z) * 4.3 + uTime * 1.9) * 0.025, 0.0, cos(vW.z * 2.7 + uTime * 1.7) * 0.05 + sin(vW.z * 5.1 - uTime * 2.2) * 0.02));
+      vec3 v = normalize(cameraPosition - vW);
+      float fr = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+      vec3 col = mix(uDeep, uDeep * 0.5 + uSky * 0.9 + vec3(0.01, 0.025, 0.05), clamp(fr, 0.0, 1.0) * 0.85);
+      vec3 r = reflect(-v, n);
+      float sp = pow(max(dot(r, uL), 0.0), 260.0) * 5.0 + pow(max(dot(r, uL), 0.0), 40.0) * 0.12;
+      float glint = 0.0;
+      col += uLC * (sp + glint);
+      float foam = smoothstep(0.45, 0.62, vH) * 0.5;
+      foam += smoothstep(3.0, 0.0, vW.x - 26.5) * step(26.5, vW.x) * (0.2 + 0.2 * sin(vW.z * 0.8 + uTime * 1.6));
+      col = mix(col, vec3(0.6, 0.66, 0.8) * (0.18 + uLC * 0.25), clamp(foam, 0.0, 1.0) * 0.45);
+      float d = length(vW - cameraPosition);
+      col = mix(col, uFog, smoothstep(70.0, 170.0, d));
+      gl_FragColor = vec4(col, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+})
+
+function kolamGround() {
+  const S = 2048, c = S / 2
+  const mk = (bg, line) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d')
+    g.fillStyle = bg; g.fillRect(0, 0, S, S)
+    if (bg !== '#000') { const r = rng(3); for (let i = 0; i < 30000; i++) { const v = 18 + r() * 10; g.fillStyle = `rgb(${v},${v - 2},${v + 6})`; g.fillRect(r() * S, r() * S, 2, 2) } }
+    g.save(); g.translate(c, c); g.strokeStyle = line; g.fillStyle = line; g.lineCap = 'round'
+    for (const [R, w] of [[300, 5], [318, 2], [640, 4], [980, 6], [1000, 2]]) { g.lineWidth = w; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke() }
+    g.lineWidth = 4
+    for (let i = 0; i < 16; i++) { g.save(); g.rotate((i / 16) * Math.PI * 2); g.beginPath(); g.moveTo(0, 330); g.quadraticCurveTo(-120, 480, 0, 630); g.quadraticCurveTo(120, 480, 0, 330); g.stroke(); g.restore() }
+    for (let i = 0; i < 24; i++) { g.save(); g.rotate((i / 24) * Math.PI * 2 + 0.13); g.beginPath(); g.moveTo(0, 660); g.quadraticCurveTo(-90, 800, 0, 960); g.quadraticCurveTo(90, 800, 0, 660); g.stroke(); g.restore() }
+    for (const [R, n] of [[810, 48], [1030, 96]]) for (let i = 0; i < n; i++) { const a = (i / n) * 6.283; g.beginPath(); g.arc(Math.cos(a) * R, Math.sin(a) * R, 7, 0, 7); g.fill() }
+    g.restore()
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
+  }
+  return { map: mk('#15131c', 'rgba(255,214,140,.55)'), glow: mk('#000', '#ffc46b') }
+}
+
 export function Terrain() {
   const S = useShared()
-  const seaGeo = useMemo(() => new THREE.PlaneGeometry(160, 120, 70, 50), [])
-  const seaMat = useRef(), glitter = useRef()
-  const base = useMemo(() => Float32Array.from(seaGeo.attributes.position.array), [seaGeo])
-  const glow = useMemo(() => glowTexture(), [])
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime, p = seaGeo.attributes.position
-    for (let i = 0; i < p.count; i++) {
-      const x = base[i * 3], y = base[i * 3 + 1]
-      p.array[i * 3 + 2] = Math.sin(x * 0.18 + t * 0.9) * 0.28 + Math.cos(y * 0.22 + t * 0.7) * 0.22
-    }
-    p.needsUpdate = true; seaGeo.computeVertexNormals()
-    const { dawn } = S.current
-    if (seaMat.current) { seaMat.current.color.lerpColors(C('#07142a'), C('#c9744a'), dawn * 0.85); seaMat.current.emissive.lerpColors(C('#020813'), C('#5a2a1a'), dawn) }
-    if (glitter.current) { glitter.current.material.color.lerpColors(C('#9db8ff'), C('#ffbd7a'), dawn); glitter.current.material.opacity = 0.12 + dawn * 0.5 }
+  const seaGeo = useMemo(() => new THREE.PlaneGeometry(170, 140, isLow() ? 110 : 220, isLow() ? 90 : 180), [])
+  const water = useMemo(waterMat, [])
+  const kolam = useMemo(kolamGround, [])
+  const plaza = useRef()
+  const moonL = useMemo(() => new THREE.Vector3(-0.35, 0.75, -0.55).normalize(), []), sunL = useMemo(() => new THREE.Vector3(1, 0.06, 0.02).normalize(), [])
+  useFrame(({ clock, scene }) => {
+    const { dawn, act } = S.current, u = water.uniforms
+    u.uTime.value = clock.elapsedTime
+    if (scene.background) { u.uSky.value.copy(scene.background); u.uFog.value.copy(scene.background) }
+    u.uDeep.value.lerpColors(C('#030b1a'), C('#3a2230'), dawn)
+    u.uL.value.lerpVectors(moonL, sunL, dawn).normalize()
+    u.uLC.value.lerpColors(C('#7f9dff'), C('#ffb070'), dawn).multiplyScalar(0.7 + dawn * 1.6)
+    if (plaza.current) plaza.current.emissiveIntensity = (0.6 + act.crowd * 1.6) * (1 - dawn * 0.6) + Math.sin(clock.elapsedTime * 1.5) * 0.1
   })
   return (
     <group>
-      <mesh rotation-x={-Math.PI / 2} position={[-12, -0.02, 0]}><planeGeometry args={[110, 90]} /><meshStandardMaterial color="#262638" roughness={1} /></mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[-6, 0.01, 0]}><circleGeometry args={[27, 64]} /><meshStandardMaterial color="#34344c" roughness={0.95} /></mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[19, 0.0, 0]}><planeGeometry args={[14, 90]} /><meshStandardMaterial color="#6a5f6e" roughness={1} /></mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[63, -0.6, 0]} geometry={seaGeo}>
-        <meshStandardMaterial ref={seaMat} color="#07142a" roughness={0.25} metalness={0.6} flatShading />
+      <mesh rotation-x={-Math.PI / 2} position={[-24, -0.02, 0]}><planeGeometry args={[90, 100]} /><meshStandardMaterial color="#14121b" roughness={1} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[-6, 0.02, 0]}><circleGeometry args={[27, 96]} />
+        <meshStandardMaterial ref={plaza} map={kolam.map} emissiveMap={kolam.glow} emissive="#ffffff" emissiveIntensity={1} roughness={0.85} />
       </mesh>
-      <mesh ref={glitter} rotation-x={-Math.PI / 2} position={[60, 0.05, 5]}>
-        <planeGeometry args={[80, 14]} /><meshBasicMaterial transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={0.2} map={glow} fog={false} />
-      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[18.5, 0, 0]}><planeGeometry args={[16, 100]} /><meshStandardMaterial color="#3b3133" roughness={1} /></mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[105, -0.7, 0]} geometry={seaGeo} material={water} />
     </group>
   )
+}
+
+/* ───────────── Fireworks over the sea (peak hours) ───────────── */
+export function Fireworks({ bursts = 6, per = 160 }) {
+  const S = useShared()
+  const N = bursts * per
+  const { geo, st } = useMemo(() => {
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3))
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * 3), 3))
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(50, 30, 0), 120)
+    return { geo: g, st: { vel: new Float32Array(N * 3), base: new Float32Array(N * 3), b: Array.from({ length: bursts }, () => ({ t: 99, life: 2.6 })), next: 0 } }
+  }, [N, bursts])
+  const glow = useMemo(() => glowTexture(), [])
+  const pal = useMemo(() => ['#ff4a1c', '#ffc21a', '#ff2e7e', '#fff1c4', '#7a8cff', '#ffc21a'].map((h) => C(h)), [])
+  useFrame((_, dt) => {
+    dt = Math.min(dt, 0.05)
+    const { act, dawn } = S.current, p = geo.attributes.position.array, c = geo.attributes.color.array
+    const rate = Math.max(0, act.main - 0.35) * 2.4 * (1 - dawn)
+    st.next -= dt
+    if (rate > 0.05 && st.next <= 0) {
+      const k = st.b.findIndex((b) => b.t > b.life)
+      if (k >= 0) {
+        const b = st.b[k]; b.t = 0; b.life = 2.2 + Math.random() * 0.8
+        const ox = -24 + Math.random() * 36, oy = 12 + Math.random() * 9, oz = -36 - Math.random() * 20, sp = 7 + Math.random() * 6
+        const ca = pal[(Math.random() * pal.length) | 0], cb = pal[(Math.random() * pal.length) | 0]
+        for (let i = 0; i < per; i++) {
+          const j = (k * per + i) * 3, u = Math.random() * 2 - 1, th = Math.random() * 6.283, s = Math.sqrt(1 - u * u), m = sp * (0.88 + Math.random() * 0.24)
+          p[j] = ox; p[j + 1] = oy; p[j + 2] = oz
+          st.vel[j] = s * Math.cos(th) * m; st.vel[j + 1] = u * m; st.vel[j + 2] = s * Math.sin(th) * m
+          const cc = i % 4 ? ca : cb; st.base[j] = cc.r; st.base[j + 1] = cc.g; st.base[j + 2] = cc.b
+        }
+      }
+      st.next = 0.35 + Math.random() / rate
+    }
+    for (let k = 0; k < bursts; k++) {
+      const b = st.b[k]
+      if (b.t > b.life + 0.5) continue
+      b.t += dt
+      const f = Math.max(0, 1 - b.t / b.life), drag = Math.pow(0.2, dt)
+      for (let i = 0; i < per; i++) {
+        const j = (k * per + i) * 3
+        st.vel[j] *= drag; st.vel[j + 1] = st.vel[j + 1] * drag - 5 * dt; st.vel[j + 2] *= drag
+        p[j] += st.vel[j] * dt; p[j + 1] += st.vel[j + 1] * dt; p[j + 2] += st.vel[j + 2] * dt
+        const br = f * f * (3 + 1.5 * Math.sin(b.t * 28 + i * 1.7)) + (b.t < 0.12 ? 6 : 0)
+        c[j] = st.base[j] * br; c[j + 1] = st.base[j + 1] * br; c[j + 2] = st.base[j + 2] * br
+      }
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true
+  })
+  return <points geometry={geo} frustumCulled={false}><pointsMaterial map={glow} size={1.4} vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} /></points>
 }
 
 export function Palms() {
@@ -157,13 +260,13 @@ function useLedTexture() {
       g.strokeStyle = 'rgba(255,200,110,.18)'; g.lineWidth = 2
       for (let i = 1; i < 9; i++) { g.beginPath(); g.arc(512, 440, i * 48, Math.PI, 0); g.stroke() }
       g.textAlign = 'center'; g.fillStyle = '#ffd68a'; g.shadowColor = '#ff9a2f'; g.shadowBlur = 24
-      g.font = '700 118px "Noto Serif Tamil", serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
-      g.font = '600 56px Cinzel, serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
-      g.font = '500 28px Inter, sans-serif'; g.shadowBlur = 0; g.fillStyle = '#f5d9ff'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
+      g.font = '800 118px "Anek Tamil", sans-serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
+      g.font = '400 64px Anton, sans-serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
+      g.font = '600 28px "Space Grotesk", sans-serif'; g.shadowBlur = 0; g.fillStyle = '#f5d9ff'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
       tex.needsUpdate = true
     }
     draw()
-    if (document.fonts) document.fonts.load('700 60px "Noto Serif Tamil"').then(() => document.fonts.load('600 40px Cinzel')).then(draw).catch(() => {})
+    if (document.fonts) document.fonts.load('800 60px "Anek Tamil"').then(() => document.fonts.load('400 40px Anton')).then(draw).catch(() => {})
     return tex
   }, [])
 }

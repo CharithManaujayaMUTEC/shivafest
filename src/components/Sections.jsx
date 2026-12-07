@@ -13,6 +13,8 @@ export function About() {
   const { t } = useLang()
   const ref = useRef(null)
   const inView = useInView(ref, { margin: '300px' })
+  const [seen, setSeen] = useState(false)
+  if (inView && !seen) setSeen(true)
   return (
     <section id="about" className="section about" ref={ref}>
       <div className="wrap about-grid">
@@ -22,7 +24,7 @@ export function About() {
             {PILLARS.map((p, i) => (<Reveal key={p.title} delay={0.1 * i} className="pillar"><span>0{i + 1}</span><h4>{t(p.title)}</h4></Reveal>))}
           </div>
         </div>
-        <div className="cosmos">{inView && <Suspense fallback={null}><Cosmos /></Suspense>}</div>
+        <div className="cosmos">{seen && <Suspense fallback={null}><Cosmos active={inView} /></Suspense>}</div>
       </div>
       <div className="wrap stats">
         {STATS.map((s) => (<Reveal key={s.label} className="stat"><b><Counter to={s.value} suffix={t(s.suffix)} /></b><span>{t(s.label)}</span></Reveal>))}

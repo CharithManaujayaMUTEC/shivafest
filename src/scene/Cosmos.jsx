@@ -5,6 +5,9 @@ import { EffectComposer, Bloom, Vignette, ToneMapping, Noise } from '@react-thre
 import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import { rng, glowTexture } from './util.js'
+import { isLow } from './quality.js'
+
+const LOW = isLow()
 
 /* A temple sanctum at night: black granite Shivalingam with vibhuti (tripundra) and kumkum,
    brass avudaiyar, marigold & jasmine garland, a Chola-bronze ring of fire (prabhai),
@@ -189,7 +192,7 @@ function Garland() {
   return <instancedMesh ref={(m) => { ref.current = m; set(m) }} args={[geo, null, n]} castShadow><meshStandardMaterial roughness={0.75} /></instancedMesh>
 }
 
-function Lamps({ count = 9, R = 2.75 }) {
+function Lamps({ count = LOW ? 7 : 9, R = 2.75 }) {
   const lamp = useMemo(() => new THREE.LatheGeometry(V([[0, 0], [0.12, 0], [0.24, 0.05], [0.3, 0.13], [0.31, 0.16], [0.27, 0.15], [0.12, 0.08], [0, 0.08]]), 40), [])
   const pos = useMemo(() => Array.from({ length: count }, (_, i) => { const a = Math.PI + ((i + 0.5) / count - 0.5) * Math.PI * 1.5; return [Math.sin(a) * -R, 0, Math.cos(a) * -R] }), [count, R])
   const flames = useMemo(() => pos.map((p, i) => ({ pos: [p[0] + 0.18, 0.13, p[2]], scale: 0.42, seed: i * 0.37 })), [pos])
@@ -204,13 +207,13 @@ function Lamps({ count = 9, R = 2.75 }) {
         </group>
       ))}
       <Flames items={flames} gain={2.4} />
-      {[0, 4, 8].map((k, j) => <pointLight key={k} ref={(l) => (lights.current[j] = l)} position={[pos[k][0], 0.45, pos[k][2]]} color="#ff8a2a" distance={6} decay={2} intensity={2.6} />)}
+      {(LOW ? [3] : [0, 4, 8]).map((k, j) => <pointLight key={k} ref={(l) => (lights.current[j] = l)} position={[pos[k][0], 0.45, pos[k][2]]} color="#ff8a2a" distance={6} decay={2} intensity={2.6} />)}
     </group>
   )
 }
 
 function Prabhai({ R = 2.45, y = 1.95, z = -1.1 }) {
-  const flames = useMemo(() => { const out = [], n = 40; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI; out.push({ pos: [Math.cos(a) * (R + 0.06), y + Math.sin(a) * (R + 0.06), z], scale: 0.62 + 0.18 * Math.sin(a), angle: a - Math.PI / 2, seed: i * 0.61 }) } return out }, [R, y, z])
+  const flames = useMemo(() => { const out = [], n = LOW ? 24 : 40; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI; out.push({ pos: [Math.cos(a) * (R + 0.06), y + Math.sin(a) * (R + 0.06), z], scale: 0.62 + 0.18 * Math.sin(a), angle: a - Math.PI / 2, seed: i * 0.61 }) } return out }, [R, y, z])
   const bronze = <meshPhysicalMaterial color="#b98330" metalness={1} roughness={0.3} clearcoat={0.4} clearcoatRoughness={0.25} />
   return (
     <group>
@@ -229,7 +232,7 @@ function Prabhai({ R = 2.45, y = 1.95, z = -1.1 }) {
   )
 }
 
-function Petals({ n = 90 }) {
+function Petals({ n = LOW ? 36 : 90 }) {
   const ref = useRef()
   const geo = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0, -0.07); s.quadraticCurveTo(0.06, 0, 0, 0.07); s.quadraticCurveTo(-0.06, 0, 0, -0.07); const g = new THREE.ShapeGeometry(s, 8); return g }, [])
   const st = useMemo(() => { const r = rng(9); return Array.from({ length: n }, () => ({ x: (r() - 0.5) * 9, y: r() * 7, z: (r() - 0.5) * 6 - 0.5, v: 0.25 + r() * 0.35, s: r() * 6, rx: r() * 6, ry: r() * 6, c: r() < 0.7 ? (r() < 0.5 ? '#ff7b00' : '#ffb000') : '#c3121b' })) }, [n])
@@ -251,12 +254,12 @@ function Haze() {
   const pts = useRef()
   const tex = useMemo(() => glowTexture(), [])
   const { geo, seeds } = useMemo(() => {
-    const r = rng(21), n = 70, p = new Float32Array(n * 3), seeds = []
+    const r = rng(21), n = LOW ? 24 : 70, p = new Float32Array(n * 3), seeds = []
     for (let i = 0; i < n; i++) { seeds.push([(r() - 0.5) * 7, r() * 5, -1.5 + (r() - 0.5) * 3, r()]) }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return { geo: g, seeds }
   }, [])
   const embers = useMemo(() => {
-    const r = rng(4), n = 160, p = new Float32Array(n * 3)
+    const r = rng(4), n = LOW ? 60 : 160, p = new Float32Array(n * 3)
     for (let i = 0; i < n; i++) { p[i * 3] = (r() - 0.5) * 7; p[i * 3 + 1] = r() * 6; p[i * 3 + 2] = -1.2 + (r() - 0.5) * 2 }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return g
   }, [])
@@ -279,6 +282,12 @@ function Haze() {
 
 function Floor() {
   const map = useMemo(kolamMap, [])
+  if (LOW) return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <circleGeometry args={[11, 64]} />
+      <meshStandardMaterial map={map} roughness={0.55} metalness={0.2} envMapIntensity={0.6} />
+    </mesh>
+  )
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <circleGeometry args={[11, 96]} />
@@ -299,16 +308,16 @@ function Rig() {
   return null
 }
 
-export default function Cosmos() {
+export default function Cosmos({ active = true }) {
   const key = useRef()
   return (
-    <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 2.9, 11.4], fov: 34 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
+    <Canvas frameloop={active ? 'always' : 'never'} shadows={!LOW} dpr={LOW ? [1, 1.25] : [1, 1.5]} camera={{ position: [0, 2.9, 11.4], fov: 34 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
       <color attach="background" args={['#09090b']} />
       <fog attach="fog" args={['#09090b', 11, 22]} />
       <ambientLight intensity={0.06} />
-      <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#ffcf9a" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} />
+      <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#ffcf9a" castShadow={!LOW} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} />
       <pointLight position={[0, 2.4, -1]} color="#ff6a1a" intensity={9} distance={7} />
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={LOW ? 64 : 256} frames={1}>
         <Lightformer form="rect" intensity={3} color="#ffb070" position={[0, 6, 3]} scale={[8, 2, 1]} rotation-x={Math.PI / 2} />
         <Lightformer form="rect" intensity={2.4} color="#ff5a1a" position={[-5, 1.5, -2]} scale={[2, 6, 1]} rotation-y={Math.PI / 2} />
         <Lightformer form="rect" intensity={1.2} color="#3a3cff" position={[5, 2, 1]} scale={[2, 5, 1]} rotation-y={-Math.PI / 2} />
@@ -323,9 +332,9 @@ export default function Cosmos() {
       <Petals />
       <Haze />
       <Floor />
-      <EffectComposer multisampling={4}>
-        <Bloom mipmapBlur intensity={1.7} luminanceThreshold={1} luminanceSmoothing={0.2} radius={0.75} />
-        <Noise opacity={0.035} />
+      <EffectComposer multisampling={LOW ? 0 : 4} resolutionScale={LOW ? 0.75 : 1}>
+        <Bloom mipmapBlur intensity={LOW ? 1.4 : 1.7} luminanceThreshold={1} luminanceSmoothing={0.2} radius={0.75} levels={LOW ? 5 : 8} />
+        {!LOW && <Noise opacity={0.035} />}
         <Vignette offset={0.25} darkness={0.85} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
