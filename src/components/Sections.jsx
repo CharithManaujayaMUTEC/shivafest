@@ -4,7 +4,7 @@ import { Reveal, SectionTitle, Counter, Tilt } from './Common.jsx'
 import { goto } from './Hero.jsx'
 import { KolamRosette, GopuramSkyline } from './Tamil.jsx'
 import { useLang } from '../i18n.jsx'
-import { STATS, PILLARS, PHASES, INSTRUMENTALISTS, LINEUP_GROUPS, DANCES, GENRES, TIERS, WHY, ROLES, CONTACT_EMAIL } from '../data.js'
+import { STATS, PILLARS, PHASES, INSTRUMENTALISTS, LINEUP_GROUPS, DANCES, GENRES, TIERS, WHY, ROLES, CONTACT_EMAIL, artistImg } from '../data.js'
 
 const Cosmos = lazy(() => import('../scene/Cosmos.jsx'))
 
@@ -87,21 +87,29 @@ export function Lineup() {
         </div>
         <Reveal><h3 className="sub-h">{t('The live band')}</h3></Reveal>
         <div className="band">
-          {INSTRUMENTALISTS.map(([inst, name], i) => (
-            <Reveal key={i} delay={(i % 4) * 0.06} y={24}>
-              <Tilt className="artist"><span className="ico">{ICON[inst]}</span><small>{t(inst)}</small><b>{name === 'To be announced' ? t(name) : name}</b></Tilt>
+          {INSTRUMENTALISTS.map(([inst, name, img], i) => (
+            <Reveal key={i} delay={(i % 7) * 0.05} y={24}>
+              <Tilt className="artist photo">
+                <img src={artistImg(img)} alt="" loading="lazy" decoding="async" />
+                <span className="ico">{ICON[inst]}</span>
+                <div className="cap"><small>{t(inst)}</small><b>{name === 'To be announced' ? t(name) : name}</b></div>
+              </Tilt>
             </Reveal>
           ))}
         </div>
         <Reveal><h3 className="sub-h">{t('Vocal team')}</h3></Reveal>
         <div className="voices">
-          {Array.from({ length: 8 }).map((_, i) => (<Reveal key={i} delay={i * 0.04} y={20}><div className="voice"><span>🎤</span><small>{t('Vocalist')}</small><b>{String(i + 1).padStart(2, '0')}</b></div></Reveal>))}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Reveal key={i} delay={i * 0.04} y={20}>
+              <div className="voice photo"><img src={artistImg('v' + (i + 1))} alt="" loading="lazy" decoding="async" /><div className="cap"><small>{t('Vocalist')}</small><b>{String(i + 1).padStart(2, '0')}</b></div></div>
+            </Reveal>
+          ))}
         </div>
 
         <Reveal><h3 className="sub-h" id="dance">{t('Dance on stage')}</h3></Reveal>
         <div className="dances">
           {DANCES.map((d, i) => (
-            <Reveal key={d.name} delay={i * 0.07}><Tilt className="dance glass"><span className="g">{d.glyph}</span><h4>{t(d.name)}</h4><em>{d.ta}</em></Tilt></Reveal>
+            <Reveal key={d.name} delay={i * 0.07}><Tilt className="dance glass photo"><img src={artistImg(d.img)} alt="" loading="lazy" decoding="async" /><span className="g">{d.glyph}</span><h4>{t(d.name)}</h4><em>{d.ta}</em></Tilt></Reveal>
           ))}
         </div>
       </div>

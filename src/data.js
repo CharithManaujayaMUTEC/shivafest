@@ -101,11 +101,13 @@ export const PHASES = [
 ]
 
 export const INSTRUMENTALISTS = [
-  ['Drums', 'Jimith'], ['Percussion', 'Shammika'], ['Percussion', 'Rakitha'], ['Percussion', 'Ishara'],
-  ['Bass Guitar', 'Vihanga'], ['Keyboards', 'Pahan'], ['Keyboards', 'Punsisi'], ['Lead Guitar', 'Pabasara'],
-  ['Rhythm Guitar', 'Prakash'], ['Rhythm Guitar', 'Subhash'], ['Flute', 'Supun Peris'], ['Violin', 'Amith G'],
-  ['Sitar', 'To be announced'], ['Harmonium', 'Aruna'],
+  // [instrument, name, photo]. ⚠ Photos are Pexels stock placeholders (free licence) → swap for real artist portraits in public/artists/
+  ['Drums', 'Jimith', 'drums'], ['Percussion', 'Shammika', 'perc1'], ['Percussion', 'Rakitha', 'perc2'], ['Percussion', 'Ishara', 'perc3'],
+  ['Bass Guitar', 'Vihanga', 'bass'], ['Keyboards', 'Pahan', 'keys1'], ['Keyboards', 'Punsisi', 'keys2'], ['Lead Guitar', 'Pabasara', 'lead'],
+  ['Rhythm Guitar', 'Prakash', 'rhythm1'], ['Rhythm Guitar', 'Subhash', 'rhythm2'], ['Flute', 'Supun Peris', 'flute'], ['Violin', 'Amith G', 'violin'],
+  ['Sitar', 'To be announced', 'sitar'], ['Harmonium', 'Aruna', 'harmonium'],
 ]
+export const artistImg = (f) => `/artists/${f}.jpg`
 
 export const LINEUP_GROUPS = [
   { id: 'band', title: 'Live Instrumentalists', ta: 'இசைக் கலைஞர்கள்', count: 14, note: 'Full live band · rhythm, strings, winds & keys' },
@@ -115,11 +117,11 @@ export const LINEUP_GROUPS = [
 ]
 
 export const DANCES = [
-  { name: 'Shiva Thandava', ta: 'சிவ தாண்டவம்', desc: 'The cosmic dance of creation and destruction · the festival\'s central theme.', glyph: '🔱' },
-  { name: 'Bharatanatyam', ta: 'பரதநாட்டியம்', desc: 'Classical Tamil temple dance · geometry, grace and storytelling.', glyph: '🪷' },
-  { name: 'Classical Indian Dance', ta: 'பாரம்பரிய நடனம்', desc: 'Traditional dance forms performed to live devotional music.', glyph: '🪔' },
-  { name: 'Contemporary Shiva', ta: 'நவீன சிவ நடனம்', desc: 'A modern choreographic reading of the Shiva story.', glyph: '🌙' },
-  { name: 'Devotional Group Dance', ta: 'பக்தி குழு நடனம்', desc: 'Community ensembles in collective, joyful devotion.', glyph: '🔔' },
+  { name: 'Shiva Thandava', ta: 'சிவ தாண்டவம்', desc: 'The cosmic dance of creation and destruction · the festival\'s central theme.', glyph: '🔱', img: 'd1' },
+  { name: 'Bharatanatyam', ta: 'பரதநாட்டியம்', desc: 'Classical Tamil temple dance · geometry, grace and storytelling.', glyph: '🪷', img: 'd2' },
+  { name: 'Classical Indian Dance', ta: 'பாரம்பரிய நடனம்', desc: 'Traditional dance forms performed to live devotional music.', glyph: '🪔', img: 'd3' },
+  { name: 'Contemporary Shiva', ta: 'நவீன சிவ நடனம்', desc: 'A modern choreographic reading of the Shiva story.', glyph: '🌙', img: 'd4' },
+  { name: 'Devotional Group Dance', ta: 'பக்தி குழு நடனம்', desc: 'Community ensembles in collective, joyful devotion.', glyph: '🔔', img: 'd5' },
 ]
 
 // 3D map zones. x = east(+), z = south(+). The sea lies to the east, so the sun rises over the shore.

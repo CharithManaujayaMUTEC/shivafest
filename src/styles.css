@@ -350,3 +350,30 @@ html[lang='ta'] .bgword { letter-spacing: 0; }
 .burger { background: rgba(9, 9, 11, .55); border: 1px solid var(--hair2); border-radius: 50%; backdrop-filter: blur(10px); } .burger i { height: 2px; border-radius: 2px; left: 10px; right: 10px; } .burger i:first-child { top: 14px; } .burger i:last-child { top: 20px; }
 @media (max-width: 520px) { .burger { width: 38px; height: 38px; } .burger i:first-child { top: 15px; } .burger i:last-child { top: 21px; } }
 .nav nav.open ~ .burger i:first-child { transform: translateY(3px) rotate(45deg); } .nav nav.open ~ .burger i:last-child { transform: translateY(-3px) rotate(-45deg); } .burger i { transition: transform .4s var(--ease); }
+
+/* ───────── Artist photo cards ───────── */
+.photo { position: relative; overflow: hidden; isolation: isolate; }
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) contrast(1.12) brightness(.72) sepia(.35) hue-rotate(-12deg) saturate(1.6); transform: scale(1.04); transition: filter .6s var(--ease, ease), transform 1.2s var(--ease, ease); }
+.photo::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(9, 9, 11, .05) 30%, rgba(9, 9, 11, .55) 62%, rgba(9, 9, 11, .94) 100%), radial-gradient(120% 70% at 50% 0%, rgba(255, 74, 28, .18), transparent 60%); transition: opacity .5s; }
+.photo:hover > img { filter: none; transform: scale(1.1); }
+.photo .cap { position: relative; display: flex; flex-direction: column; gap: .15rem; }
+
+.artist.photo { aspect-ratio: 4 / 5; min-height: 0; justify-content: flex-end; align-items: flex-start; text-align: left; padding: 1rem; color: var(--ink); }
+.artist.photo:hover { background: transparent; color: var(--ink); border-color: rgba(255, 74, 28, .7); box-shadow: 0 18px 50px -18px rgba(255, 74, 28, .55); }
+.artist.photo .ico { position: absolute; top: .7rem; right: .7rem; font-size: 1.05rem; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 50%; background: rgba(9, 9, 11, .55); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .14); }
+.artist.photo small { margin: 0; } .artist.photo:hover small { color: var(--turmeric); }
+.artist.photo b { font-size: 1.12rem; letter-spacing: .01em; }
+
+.voice.photo { aspect-ratio: 3 / 4; border: 1px solid var(--hair); justify-content: flex-end; align-items: flex-start; text-align: left; padding: .7rem; }
+.voice.photo b { font-size: 1.5rem; line-height: 1; }
+.voice.photo small { color: rgba(244, 239, 230, .75); }
+.voice.photo:hover { border-color: rgba(255, 194, 26, .6); }
+
+.dance.photo { min-height: 340px; border-color: var(--hair); }
+.dance.photo .g { width: 2.8rem; height: 2.8rem; font-size: 1.4rem; display: grid; place-items: center; border-radius: 50%; background: rgba(9, 9, 11, .55); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .14); }
+.dance.photo:hover { border-color: rgba(255, 74, 28, .7); }
+
+@media (max-width: 640px) { .voices { grid-template-columns: repeat(4, 1fr); } .dance.photo { min-height: 260px; } .artist.photo { padding: .8rem; } .artist.photo b { font-size: 1rem; } }
+@media (hover: none) { .photo > img { filter: saturate(.85) brightness(.82) contrast(1.05); } }
+.dance.photo > img { filter: grayscale(1) contrast(1.1) brightness(.95) sepia(.35) hue-rotate(-12deg) saturate(1.6); }
+.dance.photo:hover > img { filter: none; }

@@ -1,0 +1,7 @@
+Placeholder photos from Pexels (free to use under the Pexels licence, https://www.pexels.com/license/).
+Replace each file with the real artist's portrait (keep the same filename, ~4:5 portrait crop).
+Pexels photo IDs (https://www.pexels.com/photo/<id>/):
+drums 8040896 | perc1 40190513 | perc2 4728585 | perc3 8040943 | bass 8044075 | keys1 16674090 | keys2 7715752
+lead 28096553 | rhythm1 18368848 | rhythm2 18603595 | flute 13302065 | violin 17907070 | sitar 39943661 | harmonium 31833623
+v1 1625355 | v2 8132793 | v3 8512698 | v4 8043841 | v5 5650697 | v6 9419235 | v7 8197297 | v8 8198205
+d1 26856873 | d2 34717651 | d3 28518032 | d4 5135102 | d5 18240707
