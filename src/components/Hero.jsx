@@ -59,7 +59,7 @@ export default function Hero({ onReady }) {
           <span className="h1-ta">மகா சிவராத்திரி</span>
           <span className="h1-en">MAHA <em>SHIVA</em> RATHI</span>
         </motion.h1>
-        <motion.ul className="chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}>{['Live band', 'Classical dance', 'Sunrise finale'].map((c) => <li key={c}>{t(c)}</li>)}</motion.ul>
+        <motion.p className="hero-date" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}><b>{t('6 March 2027')}</b><i />{t('Doors 9 PM')}</motion.p>
         <motion.div className="cd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.3, duration: 1 }}>
           {cd.map(([l, v]) => (<div key={l}><b>{String(v).padStart(2, '0')}</b><small>{t(l)}</small></div>))}
         </motion.div>

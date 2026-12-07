@@ -16,7 +16,7 @@ export function About() {
     <section id="about" className="section about" ref={ref}>
       <div className="wrap about-grid">
         <div>
-          <SectionTitle kicker="The vision" title="One night. *Nine hours.* A whole culture awake." />
+          <SectionTitle kicker="The vision" title="One night. *Nine hours.*" />
           <div className="pillars">
             {PILLARS.map((p, i) => (<Reveal key={p.title} delay={0.1 * i} className="pillar glass"><span>{p.icon}</span><h4>{t(p.title)}</h4></Reveal>))}
           </div>
@@ -75,7 +75,7 @@ export function Lineup() {
   return (
     <section id="lineup" className="section lineup">
       <div className="wrap">
-        <SectionTitle kicker="Artists & performers" title="A band of *fourteen*, a choir of eight, guests from India" />
+        <SectionTitle kicker="Artists & performers" title="A band of *fourteen*" />
         <div className="groups">
           {LINEUP_GROUPS.map((g, i) => (
             <Reveal key={g.id} delay={i * 0.08}><Tilt className="group glass"><b>{g.count ?? t('TBA')}</b><h4>{t(g.title)}</h4><em>{g.ta}</em></Tilt></Reveal>
@@ -132,7 +132,7 @@ export function Partner() {
   return (
     <section id="partner" className="section partner">
       <div className="wrap">
-        <SectionTitle kicker="For sponsors & investors" title="Back a night the *whole coast* will remember" center />
+        <SectionTitle kicker="For sponsors & investors" title="Back the *night*" center />
         <div className="why">
           {WHY.map((w, i) => (<Reveal key={w.t} delay={i * 0.08}><div className="why-i"><span>0{i + 1}</span><h4>{t(w.t)}</h4></div></Reveal>))}
         </div>
@@ -170,7 +170,7 @@ export function Join() {
     <section id="join" className="section join">
       <div className="wrap join-grid">
         <div>
-          <SectionTitle kicker="Participate" title="Are you a Tamil *artist?* The stage is waiting." />
+          <SectionTitle kicker="Participate" title="Join the *stage*" />
           <ul className="open-roles">{['Sitar player (open slot)', 'Dancers & choreographers', 'Vocalists', 'DJ / console artist', 'Volunteers & stage crew'].map((r) => (<Reveal as="li" key={r}>{t(r)}</Reveal>))}</ul>
         </div>
         <Reveal className="form glass">

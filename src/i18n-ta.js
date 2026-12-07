@@ -147,4 +147,6 @@ export default {
   'Drag · zoom · tap a pin · scrub the night': 'இழுங்கள் · பெரிதாக்குங்கள் · குறியைத் தட்டுங்கள் · இரவை நகர்த்துங்கள்',
   'Trincomalee, Sri Lanka': 'திருகோணமலை, இலங்கை', 'Koneswaram Temple': 'கோணேஸ்வரம் கோயில்', 'Sunrise on the shore': 'கரையில் சூரிய உதயம்',
   'Dancers & choreographers': 'நடனக் கலைஞர்கள் & நடன அமைப்பாளர்கள்', 'DJ / console artist': 'டிஜே / கன்சோல் கலைஞர்',
+  '6 March 2027': '2027 மார்ச் 6', 'Doors 9 PM': 'இரவு 9 மணிக்குத் திறப்பு',
+  'One night. *Nine hours.*': 'ஓர் இரவு. *ஒன்பது மணி நேரம்.*', 'A band of *fourteen*': 'பதினான்கு பேர் கொண்ட *இசைக்குழு*', 'Back the *night*': 'இந்த *இரவை* ஆதரியுங்கள்', 'Join the *stage*': '*மேடையில்* இணையுங்கள்',
 }
