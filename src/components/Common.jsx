@@ -18,10 +18,11 @@ export function Counter({ to, suffix = '' }) {
   return <span ref={ref}>{v}{suffix}</span>
 }
 
-export function SectionTitle({ kicker, ta, title, center }) {
+export function SectionTitle({ kicker, ta, title, center, bg }) {
   const { t, rich } = useLang()
   return (
     <Reveal className={`stitle ${center ? 'center' : ''}`}>
+      {bg && <span className="bgword" aria-hidden>{bg}</span>}
       <span className="kicker">{t(kicker)}</span>
       <h2>{rich(title)}</h2>
       {ta && <p className="ta">{ta}</p>}
@@ -78,7 +79,7 @@ export function Loader({ ready }) {
       {show && (
         <motion.div className="loader" exit={{ opacity: 0, scale: 1.06 }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}>
           <Embers count={40} />
-          <motion.div className="om" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }}>ௐ</motion.div>
+          <motion.div className="om" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }}>ஓம்</motion.div>
           <div className="loader-t">மகா சிவராத்திரி</div>
           <div className="loader-s">MAHA SHIVA RATHI</div>
           <div className="loader-bar"><i style={{ width: `${p}%` }} /></div>

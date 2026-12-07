@@ -48,7 +48,7 @@ h2 em, .big em { color: var(--fire); }
 
 /* loader */
 .loader { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-content: center; justify-items: center; text-align: center; gap: .4rem; }
-.om { font-family: var(--tamil); font-size: clamp(6rem, 18vw, 12rem); line-height: 1; font-weight: 800; color: var(--fire); animation: pulse 1.6s ease-in-out infinite; }
+.om { font-family: var(--tamil); font-size: clamp(4rem, 12vw, 8rem); line-height: 1; font-weight: 800; color: var(--fire); animation: pulse 1.6s ease-in-out infinite; }
 .loader-t { font-family: var(--tamil); font-weight: 800; font-size: 1.8rem; color: var(--turmeric); } .loader-s { font-family: var(--display); letter-spacing: .3em; font-size: 1rem; color: var(--ink); }
 .loader-bar { width: min(280px, 60vw); height: 4px; background: rgba(244, 239, 230, .15); margin-top: 1.6rem; overflow: hidden; } .loader-bar i { display: block; height: 100%; background: var(--fire); }
 .loader-p { font-size: .75rem; color: var(--mute); letter-spacing: .2em; }
@@ -223,3 +223,26 @@ html[lang='ta'] h2, html[lang='ta'] .h1-en, html[lang='ta'] .ph-title b, html[la
 html[lang='ta'] h2 { font-size: clamp(2.4rem, 6vw, 5rem); }
 html[lang='ta'] .h1-en { font-size: clamp(3.2rem, 9vw, 8rem); line-height: 1; }
 html[lang='ta'] .stitle .ta, html[lang='ta'] .zinfo .ta, html[lang='ta'] .ph-title em, html[lang='ta'] .group em, html[lang='ta'] .dance em, html[lang='ta'] .tier em { display: none; }
+
+/* Tamil ornaments */
+.stitle { position: relative; }
+.bgword { position: absolute; z-index: -1; left: -.04em; top: -.42em; font-family: 'Anek Tamil', sans-serif; font-weight: 800; font-size: clamp(7rem, 19vw, 17rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 194, 26, .22); pointer-events: none; white-space: nowrap; user-select: none; }
+.stitle.center .bgword { left: 50%; transform: translateX(-50%); }
+.program .bgword { -webkit-text-stroke-color: rgba(177, 58, 20, .22); }
+.join .bgword { -webkit-text-stroke-color: rgba(0, 0, 0, .25); }
+.section { isolation: isolate; }
+.kolam-border { display: block; width: min(1200px, 92vw); height: 56px; margin: 0 auto; opacity: .85; }
+.kolam-border.sep { margin-block: -28px; position: relative; z-index: 2; }
+.logo span { color: #000; }
+.join { padding-bottom: 0; overflow: hidden; }
+.join .join-grid { padding-bottom: clamp(60px, 8vw, 110px); }
+.gopurams { display: block; width: 100%; height: clamp(140px, 22vw, 300px); margin-bottom: -1px; }
+.footer { background: #000; }
+.om-wrap { position: relative; width: 360px; max-width: 80vw; aspect-ratio: 1; margin: 0 auto 1.6rem; display: grid; place-items: center; }
+.om-wrap .kolam-rosette { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 90s linear infinite; }
+.om-wrap .om-big { position: relative; font-size: clamp(3.4rem, 9vw, 5.6rem); margin: 0; color: var(--fire); -webkit-text-stroke: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+html[lang='ta'] .bgword { letter-spacing: 0; }
+.cosmos canvas { -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 55%, transparent 100%); }
+.bgword { top: -.66em; -webkit-text-stroke-color: rgba(255, 194, 26, .16); }
+.om-wrap .om-big { width: 56%; aspect-ratio: 1; display: grid; place-content: center; background: #000; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 194, 26, .5), 0 0 60px rgba(255, 74, 28, .35); padding-top: .12em; }

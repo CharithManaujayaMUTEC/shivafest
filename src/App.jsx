@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { Loader, Cursor } from './components/Common.jsx'
 import Hero, { Nav, Marquee } from './components/Hero.jsx'
+import { KolamBorder } from './components/Tamil.jsx'
 import MapSection from './components/MapSection.jsx'
 import { About, Program, Lineup, Venue, Partner, Join, Footer } from './components/Sections.jsx'
 
@@ -24,10 +25,12 @@ export default function App() {
         <Hero onReady={() => setReady(true)} />
         <Marquee />
         <About />
+        <KolamBorder className="sep" />
         <MapSection />
         <Program />
         <Lineup />
         <Venue />
+        <KolamBorder className="sep" color="var(--fire)" />
         <Partner />
         <Join />
       </main>

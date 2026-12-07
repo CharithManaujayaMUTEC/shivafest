@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { EVENT_START, NAV } from '../data.js'
 import { Embers } from './Common.jsx'
 import { useLang } from '../i18n.jsx'
+import { Trishul } from './Tamil.jsx'
 
 export const goto = (id) => {
   const el = document.getElementById(id); if (!el) return
@@ -24,7 +25,7 @@ export function Nav() {
   const go = (id) => { setOpen(false); goto(id) }
   return (
     <header className={`nav ${solid ? 'solid' : ''}`}>
-      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>ௐ</span> MAHA SHIVA RATHI</button>
+      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span><Trishul size={22} color="#000" /></span> MAHA SHIVA RATHI</button>
       <nav className={open ? 'open' : ''}>
         {NAV.map(([id, label]) => (<button key={id} onClick={() => go(id)}>{t(label)}</button>))}
       </nav>

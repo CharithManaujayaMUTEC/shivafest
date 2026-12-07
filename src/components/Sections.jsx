@@ -2,6 +2,7 @@ import { lazy, Suspense, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { Reveal, SectionTitle, Counter, Tilt } from './Common.jsx'
 import { goto } from './Hero.jsx'
+import { KolamRosette, GopuramSkyline } from './Tamil.jsx'
 import { useLang } from '../i18n.jsx'
 import { STATS, PILLARS, PHASES, INSTRUMENTALISTS, LINEUP_GROUPS, DANCES, GENRES, TIERS, WHY, ROLES, CONTACT_EMAIL } from '../data.js'
 
@@ -16,7 +17,7 @@ export function About() {
     <section id="about" className="section about" ref={ref}>
       <div className="wrap about-grid">
         <div>
-          <SectionTitle kicker="The vision" title="One night. *Nine hours.*" />
+          <SectionTitle bg="இசை" kicker="The vision" title="One night. *Nine hours.*" />
           <div className="pillars">
             {PILLARS.map((p, i) => (<Reveal key={p.title} delay={0.1 * i} className="pillar"><span>0{i + 1}</span><h4>{t(p.title)}</h4></Reveal>))}
           </div>
@@ -42,7 +43,7 @@ export function Program() {
   return (
     <section id="program" className="section program">
       <div className="wrap">
-        <SectionTitle kicker="Programme · 9 PM → 6 AM" title="Seven phases, from *dusk* to *dawn*" />
+        <SectionTitle bg="இரவு" kicker="Programme · 9 PM → 6 AM" title="Seven phases, from *dusk* to *dawn*" />
         <Reveal className="nightbar">
           {PHASES.map((p) => (<button key={p.n} className={p.kind} style={{ flex: p.to - p.from }} onClick={() => { setOpen(p.n - 1); goto(`ph${p.n}`) }}><b>{p.n}</b></button>))}
           <div className="nb-lbl"><span>{tm('9 PM')}</span><span>{tm('12 AM')}</span><span>{tm('3 AM')}</span><span>{tm('6 AM')}</span></div>
@@ -75,7 +76,7 @@ export function Lineup() {
   return (
     <section id="lineup" className="section lineup">
       <div className="wrap">
-        <SectionTitle kicker="Artists & performers" title="A band of *fourteen*" />
+        <SectionTitle bg="கலை" kicker="Artists & performers" title="A band of *fourteen*" />
         <Reveal><ul className="sounds">{GENRES.map((g) => <li key={g}>{t(g)}</li>)}</ul></Reveal>
         <div className="groups">
           {LINEUP_GROUPS.map((g, i) => (
@@ -114,7 +115,7 @@ export function Venue() {
     <section id="venue" className="section venue">
       <div className="wrap venue-grid">
         <div>
-          <SectionTitle kicker="The venue" title="Where Shiva meets *the sea*" />
+          <SectionTitle bg="கடல்" kicker="The venue" title="Where Shiva meets *the sea*" />
           <dl className="facts">{facts.map(([k, v], i) => (<Reveal key={k} delay={i * 0.06} as="div" className="fact"><dt>{t(k)}</dt><dd>{t(v)}</dd></Reveal>))}</dl>
         </div>
         <Reveal className="mapframe glass">
@@ -133,7 +134,7 @@ export function Partner() {
   return (
     <section id="partner" className="section partner">
       <div className="wrap">
-        <SectionTitle kicker="For sponsors & investors" title="Back the *night*" center />
+        <SectionTitle bg="துணை" kicker="For sponsors & investors" title="Back the *night*" center />
         <div className="why">
           {WHY.map((w, i) => (<Reveal key={w.t} delay={i * 0.08}><div className="why-i"><span>0{i + 1}</span><h4>{t(w.t)}</h4></div></Reveal>))}
         </div>
@@ -171,12 +172,12 @@ export function Join() {
     <section id="join" className="section join">
       <div className="wrap join-grid">
         <div>
-          <SectionTitle kicker="Participate" title="Join the *stage*" />
+          <SectionTitle bg="வா" kicker="Participate" title="Join the *stage*" />
           <ul className="open-roles">{['Sitar player (open slot)', 'Dancers & choreographers', 'Vocalists', 'DJ / console artist', 'Volunteers & stage crew'].map((r) => (<Reveal as="li" key={r}>{t(r)}</Reveal>))}</ul>
         </div>
         <Reveal className="form glass">
           {sent ? (
-            <div className="thanks"><span>ॐ</span><h3>{t('Thank you')}</h3><p>{t('Your email app should have opened with your details. If not, write to')} <b>{CONTACT_EMAIL}</b></p><button className="btn ghost sm" onClick={() => setSent(false)}>{t('Send another')}</button></div>
+            <div className="thanks"><span>ஓம்</span><h3>{t('Thank you')}</h3><p>{t('Your email app should have opened with your details. If not, write to')} <b>{CONTACT_EMAIL}</b></p><button className="btn ghost sm" onClick={() => setSent(false)}>{t('Send another')}</button></div>
           ) : (
             <form onSubmit={submit}>
               <label>{t('Full name')}<input name="name" required placeholder={t('Your name')} /></label>
@@ -189,6 +190,7 @@ export function Join() {
           )}
         </Reveal>
       </div>
+      <GopuramSkyline />
     </section>
   )
 }
@@ -197,7 +199,7 @@ export function Footer() {
   const { t } = useLang()
   return (
     <footer className="footer">
-      <div className="om-big">ௐ</div>
+      <div className="om-wrap"><KolamRosette size={360} /><div className="om-big">ஓம்</div></div>
       <p>MAHA SHIVA RATHI</p>
       <p className="muted">{t('A festival of Tamil music, dance & devotion · Trincomalee, Sri Lanka')}</p>
       <p className="muted small">© {new Date().getFullYear()} Maha Shiva Rathi. {t('All rights reserved.')}</p>
