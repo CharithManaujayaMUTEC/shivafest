@@ -1,6 +1,6 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer, MeshReflectorMaterial } from '@react-three/drei'
+import { Environment, Lightformer, MeshReflectorMaterial, PerformanceMonitor } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette, ToneMapping, Noise } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
@@ -280,9 +280,9 @@ function Haze() {
   )
 }
 
-function Floor() {
+function Floor({ lite }) {
   const map = useMemo(kolamMap, [])
-  if (LOW) return (
+  if (lite) return (
     <mesh rotation={[-Math.PI / 2, 0, 0]}>
       <circleGeometry args={[11, 64]} />
       <meshStandardMaterial map={map} roughness={0.55} metalness={0.2} envMapIntensity={0.6} />
@@ -291,7 +291,7 @@ function Floor() {
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <circleGeometry args={[11, 96]} />
-      <MeshReflectorMaterial map={map} resolution={1024} blur={[400, 120]} mixBlur={1.4} mixStrength={3.2} mixContrast={1.1} roughness={0.85} metalness={0.15} depthScale={1} minDepthThreshold={0.4} maxDepthThreshold={1.4} mirror={0.6} />
+      <MeshReflectorMaterial map={map} resolution={512} blur={[300, 90]} mixBlur={1.4} mixStrength={3.2} mixContrast={1.1} roughness={0.85} metalness={0.15} depthScale={1} minDepthThreshold={0.4} maxDepthThreshold={1.4} mirror={0.6} />
     </mesh>
   )
 }
@@ -310,12 +310,15 @@ function Rig() {
 
 export default function Cosmos({ active = true }) {
   const key = useRef()
+  // drops to the light path by itself if this machine can't hold the frame rate
+  const [lite, setLite] = useState(LOW)
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} shadows={!LOW} dpr={LOW ? [1, 1.25] : [1, 1.5]} camera={{ position: [0, 2.9, 11.4], fov: 34 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
+    <Canvas frameloop={active ? 'always' : 'never'} shadows={!LOW} dpr={lite ? 1 : [1, 1.5]} camera={{ position: [0, 2.9, 11.4], fov: 34 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
+      <PerformanceMonitor flipflops={1} onDecline={() => setLite(true)} onFallback={() => setLite(true)} />
       <color attach="background" args={['#09090b']} />
       <fog attach="fog" args={['#09090b', 11, 22]} />
       <ambientLight intensity={0.06} />
-      <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#ffcf9a" castShadow={!LOW} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0002} />
+      <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#ffcf9a" castShadow={!lite} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0002} />
       <pointLight position={[0, 2.4, -1]} color="#ff6a1a" intensity={9} distance={7} />
       <Environment resolution={LOW ? 64 : 256} frames={1}>
         <Lightformer form="rect" intensity={3} color="#ffb070" position={[0, 6, 3]} scale={[8, 2, 1]} rotation-x={Math.PI / 2} />
@@ -331,10 +334,10 @@ export default function Cosmos({ active = true }) {
       </group>
       <Petals />
       <Haze />
-      <Floor />
-      <EffectComposer multisampling={LOW ? 0 : 4} resolutionScale={LOW ? 0.75 : 1}>
-        <Bloom mipmapBlur intensity={LOW ? 1.4 : 1.7} luminanceThreshold={1} luminanceSmoothing={0.2} radius={0.75} levels={LOW ? 5 : 8} />
-        {!LOW && <Noise opacity={0.035} />}
+      <Floor lite={lite} />
+      <EffectComposer multisampling={0} resolutionScale={lite ? 0.75 : 1}>
+        <Bloom mipmapBlur intensity={LOW ? 1.4 : 1.7} luminanceThreshold={1} luminanceSmoothing={0.2} radius={0.75} levels={lite ? 5 : 7} />
+        {!lite && <Noise opacity={0.035} />}
         <Vignette offset={0.25} darkness={0.85} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>

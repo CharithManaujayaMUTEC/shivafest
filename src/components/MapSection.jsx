@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { useInView, AnimatePresence, motion } from 'framer-motion'
 import { ZONES, PHASES } from '../data.js'
 import { SectionTitle } from './Common.jsx'
-import { fmtHour, activity } from '../scene/util.js'
+import { fmtHour, activity } from '../scene/time.js'
 import { useLang } from '../i18n.jsx'
 
 const Scene = lazy(() => import('../scene/Scene.jsx'))

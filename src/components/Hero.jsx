@@ -6,6 +6,10 @@ import { Embers } from './Common.jsx'
 import { useLang } from '../i18n.jsx'
 import { Trishul } from './Tamil.jsx'
 
+// data-saver or slow connections get the 720p encode (~0.2 MB instead of ~0.85 MB)
+const conn = typeof navigator !== 'undefined' ? navigator.connection : null
+const SMALL = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ''))
+
 export const goto = (id) => {
   const el = document.getElementById(id); if (!el) return
   if (window.__lenis) window.__lenis.scrollTo(el, { offset: -40, duration: 1.8 }); else el.scrollIntoView({ behavior: 'smooth' })
@@ -56,10 +60,19 @@ export default function Hero({ onReady }) {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
   const lift = useTransform(scrollYProgress, [0, 1], [0, -120])
   const toggle = () => { if (muted) { startMusic(); setMuted(false) } else { stopMusic(); setMuted(true) } }
+  // pause the background video once the hero is scrolled away or the tab is hidden
+  useEffect(() => {
+    const v = vid.current, sec = ref.current; if (!v || !sec) return
+    let seen = true
+    const sync = () => { if (seen && !document.hidden) v.play().catch(() => {}); else v.pause() }
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync() }); io.observe(sec)
+    document.addEventListener('visibilitychange', sync)
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', sync) }
+  }, [])
   return (
     <section className="hero" ref={ref} id="top">
       <motion.div className="hero-media" style={{ scale }}>
-        <video ref={vid} src="/hero.mp4" poster="/poster.jpg" autoPlay muted loop playsInline preload="auto" onCanPlay={onReady} onError={onReady} />
+        <video ref={vid} src={SMALL ? '/hero-sm.mp4' : '/hero.mp4'} poster="/poster.jpg" autoPlay muted loop playsInline preload="auto" onCanPlay={onReady} onError={onReady} />
       </motion.div>
       <div className="hero-shade" />
       <Embers count={60} />
@@ -107,12 +120,19 @@ function Letters({ words, delay = 0 }) {
 export function Marquee() {
   const { t } = useLang()
   const w = ['தமிழ்', 'Hip-hop', 'Live band', 'Parai', 'EDM', 'Bharatanatyam', 'Rock', 'Trincomalee', 'Carnatic fusion', 'Sunrise']
-  const track = useRef(null), x = useMotionValue(0), dir = useRef(1)
-  useAnimationFrame((_, dt) => {
+  const track = useRef(null), x = useMotionValue(0), dir = useRef(1), w3 = useRef(0), vis = useRef(true)
+  // measure once (and on resize / language change) instead of forcing layout every frame; idle when off screen
+  useEffect(() => {
     const el = track.current; if (!el) return
+    const ro = new ResizeObserver(() => { w3.current = 0 }); ro.observe(el)
+    const io = new IntersectionObserver(([e]) => { vis.current = e.isIntersecting }); io.observe(el)
+    return () => { ro.disconnect(); io.disconnect() }
+  }, [])
+  useAnimationFrame((_, dt) => {
+    const el = track.current; if (!el || !vis.current) return
     const v = window.__lenis?.velocity || 0
     if (v > 0.5) dir.current = 1; else if (v < -0.5) dir.current = -1
-    const third = el.scrollWidth / 3
+    const third = w3.current || (w3.current = el.scrollWidth / 3)
     let nx = x.get() - dir.current * (dt / 1000) * (60 + Math.min(Math.abs(v) * 40, 900))
     if (nx <= -third) nx += third; if (nx > 0) nx -= third
     x.set(nx)

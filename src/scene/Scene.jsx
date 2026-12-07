@@ -1,6 +1,6 @@
-import { useRef, memo } from 'react'
+import { useRef, useState, memo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, PerformanceMonitor } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette, ToneMapping } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { SceneCtx, activity, smooth } from './util.js'
@@ -22,10 +22,13 @@ function Clock({ hourRef, shared }) {
 }
 
 export default memo(function Scene({ hourRef, selected, onSelect, focus, idle, active = true, t = (s) => s }) {
+  // drops bloom + resolution by itself if this machine can't hold the frame rate
+  const [lite, setLite] = useState(LOW)
   const shared = useRef({ h: 21, dawn: 0, act: { gate: 1, puja: 1, crowd: 0.45, main: 0.12, dance: 0.15, food: 0.7, vip: 0.4, sunrise: 0.1 } })
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} dpr={LOW ? [1, 1.25] : [1, 1.6]} camera={{ position: [30, 30, 46], fov: 42, near: 0.5, far: 600 }}
+    <Canvas frameloop={active ? 'always' : 'never'} dpr={LOW ? [1, 1.25] : lite ? 1 : [1, 1.5]} camera={{ position: [30, 30, 46], fov: 42, near: 0.5, far: 600 }}
       gl={{ antialias: LOW, powerPreference: 'high-performance' }}>
+      <PerformanceMonitor flipflops={1} onDecline={() => setLite(true)} onFallback={() => setLite(true)} />
       <SceneCtx.Provider value={shared}>
         <Clock hourRef={hourRef} shared={shared} />
         <Sky /><Terrain /><Palms /><Paths />
@@ -34,8 +37,8 @@ export default memo(function Scene({ hourRef, selected, onSelect, focus, idle, a
         <Pins selected={selected} onSelect={onSelect} t={t} />
         <OrbitControls makeDefault enableDamping dampingFactor={0.06} target={[-2, 2, 0]} minDistance={8} maxDistance={85} maxPolarAngle={Math.PI / 2.08} autoRotate={idle} autoRotateSpeed={0.35} />
         <CameraRig focus={focus} />
-        {!LOW && (
-          <EffectComposer multisampling={4}>
+        {!lite && (
+          <EffectComposer multisampling={0}>
             <Bloom mipmapBlur intensity={1.1} luminanceThreshold={0.95} luminanceSmoothing={0.25} radius={0.7} />
             <Vignette offset={0.3} darkness={0.7} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
