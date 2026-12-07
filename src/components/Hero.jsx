@@ -1,0 +1,87 @@
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { EVENT_START, NAV } from '../data.js'
+import { Embers } from './Common.jsx'
+import { useLang } from '../i18n.jsx'
+
+export const goto = (id) => {
+  const el = document.getElementById(id); if (!el) return
+  if (window.__lenis) window.__lenis.scrollTo(el, { offset: -40, duration: 1.8 }); else el.scrollIntoView({ behavior: 'smooth' })
+}
+
+function useCountdown() {
+  const [t, setT] = useState(() => new Date(EVENT_START) - Date.now())
+  useEffect(() => { const i = setInterval(() => setT(new Date(EVENT_START) - Date.now()), 1000); return () => clearInterval(i) }, [])
+  const s = Math.max(0, Math.floor(t / 1000))
+  return [['Days', Math.floor(s / 86400)], ['Hours', Math.floor(s / 3600) % 24], ['Min', Math.floor(s / 60) % 60], ['Sec', s % 60]]
+}
+
+export function Nav() {
+  const { t, lang, toggle } = useLang()
+  const [solid, setSolid] = useState(false), [open, setOpen] = useState(false)
+  useEffect(() => { const f = () => setSolid(window.scrollY > 60); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f) }, [])
+  const go = (id) => { setOpen(false); goto(id) }
+  return (
+    <header className={`nav ${solid ? 'solid' : ''}`}>
+      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>ॐ</span> MAHA SHIVA RATHI</button>
+      <nav className={open ? 'open' : ''}>
+        {NAV.map(([id, label]) => (<button key={id} onClick={() => go(id)}>{t(label)}</button>))}
+      </nav>
+      <button className="btn sm nav-cta" onClick={() => go('join')}>{t('Perform with us')}</button>
+      <button className="lang" onClick={toggle} aria-label="Switch language / மொழி மாற்று" title="English / தமிழ்"><span className={lang === 'en' ? 'on' : ''}>EN</span><span className={lang === 'ta' ? 'on' : ''}>த</span></button>
+      <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
+    </header>
+  )
+}
+
+export default function Hero({ onReady }) {
+  const { t } = useLang()
+  const ref = useRef(null), vid = useRef(null)
+  const [muted, setMuted] = useState(true)
+  const cd = useCountdown()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25])
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
+  const lift = useTransform(scrollYProgress, [0, 1], [0, -120])
+  const toggle = () => { const v = vid.current; v.muted = !v.muted; setMuted(v.muted); if (!v.muted) v.play() }
+  return (
+    <section className="hero" ref={ref} id="top">
+      <motion.div className="hero-media" style={{ scale }}>
+        <video ref={vid} src="/hero.mp4" poster="/poster.jpg" autoPlay muted loop playsInline preload="auto" onCanPlay={onReady} onError={onReady} />
+      </motion.div>
+      <div className="hero-shade" />
+      <Embers count={60} />
+      <motion.div className="hero-copy" style={{ opacity: fade, y: lift }}>
+        <motion.p className="eyebrow" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.6, duration: 1 }}>
+          {t('Trincomalee · Sri Lanka · 9 PM → 6 AM')}
+        </motion.p>
+        <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.75, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>
+          <span className="h1-ta">மகா சிவராத்திரி</span>
+          <span className="h1-en">MAHA <em>SHIVA</em> RATHI</span>
+        </motion.h1>
+        <motion.ul className="chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}>{['Live band', 'Classical dance', 'Sunrise finale'].map((c) => <li key={c}>{t(c)}</li>)}</motion.ul>
+        <motion.div className="cd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.3, duration: 1 }}>
+          {cd.map(([l, v]) => (<div key={l}><b>{String(v).padStart(2, '0')}</b><small>{t(l)}</small></div>))}
+        </motion.div>
+        <motion.div className="cta" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.5, duration: 1 }}>
+          <button className="btn" onClick={() => goto('map')}>{t('Explore the festival in 3D')}</button>
+          <button className="btn ghost" onClick={() => goto('partner')}>{t('Partner with us')}</button>
+        </motion.div>
+      </motion.div>
+      <button className="sound" onClick={toggle} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
+        <span className={`eq ${muted ? '' : 'on'}`}><i /><i /><i /><i /></span>{t(muted ? 'Sound off' : 'Sound on')}
+      </button>
+      <div className="scroll-cue"><span />{t('Scroll')}</div>
+    </section>
+  )
+}
+
+export function Marquee() {
+  const { t } = useLang()
+  const w = ['ஓம் நமசிவாய', 'Live Music', 'Bharatanatyam', 'Surya Namaskar', 'Shiva Thandava', 'Trincomalee', 'Devotion', 'Tamil Heritage', 'Techno & Rock', 'Sunrise']
+  return (
+    <div className="marquee" aria-hidden>
+      <div className="track">{[...w, ...w, ...w].map((x, i) => (<span key={i}>{t(x)}<i>✦</i></span>))}</div>
+    </div>
+  )
+}

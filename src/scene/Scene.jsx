@@ -1,0 +1,35 @@
+import { useRef, memo } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
+import * as THREE from 'three'
+import { SceneCtx, activity, smooth } from './util.js'
+import { Sky, Terrain, Palms, MainStage, Crowd, Puja, DanceStage, Sunrise, Food, Vip, Gate, Paths, Pins, CameraRig } from './parts.jsx'
+
+// damps the slider hour + per-zone activity into one shared mutable object
+function Clock({ hourRef, shared }) {
+  useFrame((_, dt) => {
+    const S = shared.current, k = 1 - Math.exp(-4 * dt)
+    S.h += (hourRef.current - S.h) * k
+    S.dawn = smooth(28, 30, S.h)
+    const target = activity(hourRef.current)
+    for (const id in target) S.act[id] += (target[id] - S.act[id]) * k
+  })
+  return null
+}
+
+export default memo(function Scene({ hourRef, selected, onSelect, focus, idle, active = true, t = (s) => s }) {
+  const shared = useRef({ h: 21, dawn: 0, act: { gate: 1, puja: 1, crowd: 0.45, main: 0.12, dance: 0.15, food: 0.7, vip: 0.4, sunrise: 0.1 } })
+  return (
+    <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, 1.6]} camera={{ position: [30, 30, 46], fov: 42, near: 0.5, far: 600 }} gl={{ antialias: true, powerPreference: 'high-performance' }}
+      onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05 }}>
+      <SceneCtx.Provider value={shared}>
+        <Clock hourRef={hourRef} shared={shared} />
+        <Sky /><Terrain /><Palms /><Paths />
+        <Gate /><Puja /><MainStage /><Crowd /><DanceStage /><Sunrise /><Food /><Vip />
+        <Pins selected={selected} onSelect={onSelect} t={t} />
+        <OrbitControls makeDefault enableDamping dampingFactor={0.06} target={[-2, 2, 0]} minDistance={8} maxDistance={85} maxPolarAngle={Math.PI / 2.08} autoRotate={idle} autoRotateSpeed={0.35} />
+        <CameraRig focus={focus} />
+      </SceneCtx.Provider>
+    </Canvas>
+  )
+})
