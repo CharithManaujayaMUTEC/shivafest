@@ -645,3 +645,16 @@ h2 { font-weight: 700; line-height: 1.02; font-size: clamp(2.1rem, 5vw, 4.6rem);
 /* kolam border keeps its own proportions so the loops stay round */
 .kolam-border { height: auto; aspect-ratio: 1200 / 80; opacity: .9; }
 .kolam-border.sep { margin-block: calc(min(1200px, 92vw) * -0.0333); }
+
+/* story close: keep the kolam clear of the big line (beats the .sep negative margin above) */
+.story-close .kolam-border.story-kolam, .kolam-border.sep.story-kolam { margin: 0 auto clamp(2.8rem, 6vw, 4.8rem); }
+
+/* ===== Display type: high-contrast serif (poster style), mixed case ===== */
+:root { --display: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif; }
+html[lang='ta'] { --display: 'Noto Serif Tamil', 'Playfair Display', serif; }
+h2, .h1-en, .sub-h, .sc-line, .story-title, .ch-head h3, .zinfo h3, .tier h3, .thanks h3, .ph-title b, .group h4, .pillar h4, .why-i h4, .fact dd, .sm-place, .open-roles li { text-transform: none; letter-spacing: -.005em; font-weight: 700; }
+h2 { line-height: 1.04; }
+.h1-en, .hero-copy.solo .h1-en { line-height: 1; font-weight: 800; }
+.sc-line { line-height: 1.12; max-width: 20ch; }
+h2 em, .h1-en em, .sc-line em, .story-title em { font-style: italic; font-weight: 600; }
+body, h1, h2, h3, h4, b, time, .stat b, .cd b, .clock-top b { font-variant-numeric: lining-nums; }
