@@ -78,7 +78,7 @@ export default function Hero({ onReady }) {
       <Embers count={60} />
       <motion.div className="hero-copy solo" style={{ opacity: fade, y: lift }}>
         <h1 aria-label="Maha Shiva Rathi">
-          <span className="h1-en"><Letters words={[['MAHA'], ['SHIVA', true], ['RATHI']]} delay={2.7} /></span>
+          <span className="h1-en"><Letters words={[['Maha'], ['Shiva', true], ['Rathi']]} delay={2.7} /></span>
         </h1>
       </motion.div>
       <button className="sound solo" onClick={toggle} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>

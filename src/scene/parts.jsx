@@ -243,12 +243,12 @@ function useLedTexture() {
       for (let i = 1; i < 9; i++) { g.beginPath(); g.arc(512, 440, i * 48, Math.PI, 0); g.stroke() }
       g.textAlign = 'center'; g.fillStyle = '#9ab4ef'; g.shadowColor = '#7b9cea'; g.shadowBlur = 24
       g.font = '800 118px "Noto Serif Tamil", serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
-      g.font = '700 64px "Bodoni Moda", serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
-      g.font = '600 28px "Bodoni Moda", serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
+      g.font = '72px "Berkshire Swash", serif'; g.fillText('Maha Shiva Rathi', 512, 290)
+      g.font = '500 26px "Poppins", sans-serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
       tex.needsUpdate = true
     }
     draw()
-    if (document.fonts) document.fonts.load('800 60px "Noto Serif Tamil"').then(() => document.fonts.load('700 40px "Bodoni Moda"')).then(draw).catch(() => {})
+    if (document.fonts) document.fonts.load('800 60px "Noto Serif Tamil"').then(() => document.fonts.load('60px "Berkshire Swash"').then(() => document.fonts.load('500 26px "Poppins"'))).then(draw).catch(() => {})
     return tex
   }, [])
 }

@@ -658,15 +658,15 @@ h2 em, .h1-en em, .sc-line em, .story-title em { font-style: italic; font-weight
 body, h1, h2, h3, h4, b, time, .stat b, .cd b, .clock-top b { font-variant-numeric: lining-nums; }
 
 /* ===== One typeface everywhere: Bodoni Moda (poster style), Noto Serif Tamil for Tamil ===== */
-:root { --display: 'Bodoni Moda', 'Noto Serif Tamil', Georgia, serif; --body: 'Bodoni Moda', 'Noto Serif Tamil', Georgia, serif; --tamil: 'Noto Serif Tamil', 'Bodoni Moda', serif; }
-html[lang='ta'] { --display: 'Noto Serif Tamil', 'Bodoni Moda', serif; --body: 'Noto Serif Tamil', 'Bodoni Moda', serif; }
+:root { --display: 'Poppins', 'Noto Serif Tamil', Georgia, serif; --body: 'Poppins', 'Noto Serif Tamil', Georgia, serif; --tamil: 'Noto Serif Tamil', 'Poppins', serif; }
+html[lang='ta'] { --display: 'Noto Serif Tamil', 'Poppins', serif; --body: 'Noto Serif Tamil', 'Poppins', serif; }
 html, body, button, input, select, textarea { font-family: var(--body); font-optical-sizing: auto; }
 .bgword { font-family: var(--tamil); }
 body { font-weight: 500; }
 p, li, dd, label { font-weight: 500; }
 
 /* ===== Sinhala ===== */
-html[lang='si'] { --display: 'Noto Serif Sinhala', 'Bodoni Moda', serif; --body: 'Noto Serif Sinhala', 'Bodoni Moda', serif; }
+html[lang='si'] { --display: 'Noto Serif Sinhala', 'Poppins', serif; --body: 'Noto Serif Sinhala', 'Poppins', serif; }
 html[lang='si'] h2, html[lang='si'] .h1-en, html[lang='si'] .sc-line { line-height: 1.25; letter-spacing: 0; }
 html[lang='ta'] h2, html[lang='ta'] .sc-line { line-height: 1.25; }
 html[lang='si'] .kicker, html[lang='si'] .eyebrow, html[lang='si'] .nav nav button { letter-spacing: .04em; }
@@ -765,3 +765,22 @@ html[lang='si'] .kicker, html[lang='si'] .eyebrow, html[lang='si'] .nav nav butt
 @media (min-width: 1361px) { .nav nav { gap: clamp(.9rem, 1.3vw, 1.6rem); } .nav nav button { font-size: .74rem; letter-spacing: .1em; } }
 @media (max-width: 1640px) { .nav-cta { display: none; } }
 .sa-list button { min-width: 0; } .sa-list small { min-width: 0; max-width: 46%; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== Poster type: Berkshire Swash for big headings, Poppins for everything else ===== */
+:root { --display: 'Berkshire Swash', 'Noto Serif Tamil', Georgia, serif; --body: 'Poppins', 'Noto Serif Tamil', system-ui, sans-serif; --ui: 'Poppins', system-ui, sans-serif; }
+html[lang='ta'] { --body: 'Poppins', 'Noto Serif Tamil', sans-serif; }
+html[lang='si'] { --body: 'Poppins', 'Noto Serif Sinhala', sans-serif; }
+body, p, li, dd, label { font-weight: 400; }
+/* the swash face has one weight and no italic: never fake bold or slant */
+h2, .h1-en, .hero-copy.solo .h1-en, .sub-h, .tagline, .marquee span, .pillar h4, .zinfo h3, .ph-title b, .group h4, .dance h4, .fact dd, .why-i h4, .tier h3, .thanks h3, .sm-place, .ch-head h3, .sc-line, .sa-card h3, .ang-panel h3, .ang-wh, .weapon b, .logo { font-weight: 400; font-synthesis: none; letter-spacing: 0; text-transform: none; }
+h2 em, .h1-en em, .sc-line em, .story-title em, .tagline em { font-style: normal; font-weight: 400; }
+.h1-en, .hero-copy.solo .h1-en { line-height: 1.02; }
+h2 { line-height: 1.08; }
+/* numbers, labels, buttons and small bits stay in the clean secondary face */
+.loader-s, .nav nav button, .cd b, .pillar span, .stat b, .clock-top b, .nightbar button, .ph-dot, .ph-plus, .ph-body time, .sounds li, .group b, .voice b, .why-i span, .footer p, .sm-steps li span, .ch-n, .ang-tabs button, .open-roles li { font-family: var(--ui); }
+.cd b, .stat b, .clock-top b, .group b { font-weight: 600; letter-spacing: -.02em; }
+.nav nav button { font-weight: 500; }
+html[lang='ta'] h2, html[lang='ta'] .h1-en, html[lang='ta'] .sc-line, html[lang='si'] h2, html[lang='si'] .h1-en, html[lang='si'] .sc-line { font-weight: 700; }
+.logo { font-family: var(--ui); font-weight: 600; letter-spacing: .14em; font-size: 1rem; }
+.h1-en .word { overflow: visible; }
+.hero-copy.solo .h1-en em, .h1-en em { text-shadow: 0 0 30px rgba(80, 120, 255, .45); }
