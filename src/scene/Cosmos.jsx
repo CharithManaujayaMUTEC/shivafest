@@ -36,7 +36,7 @@ function lingamMaps() {
       for (let i = 0; i < 2600; i++) {
         const u = (r() - 0.5), x = W * 0.5 + u * W * 0.3, taper = 1 - Math.pow(Math.abs(u) * 2, 4)
         const yy = y + (r() - 0.5) * 26 * taper
-        g.fillStyle = white ? `rgba(240,236,226,${0.25 + r() * 0.6})` : `rgba(255,255,255,${0.6 + r() * 0.4})`
+        g.fillStyle = white ? `rgba(226, 230, 240,${0.25 + r() * 0.6})` : `rgba(255,255,255,${0.6 + r() * 0.4})`
         g.beginPath(); g.arc(x, yy, 1.5 + r() * 3, 0, 7); g.fill()
       }
     }
@@ -46,8 +46,8 @@ function lingamMaps() {
     for (let i = 0; i < 9000; i++) { const v = 10 + r() * 22; g.fillStyle = `rgb(${v},${v},${v + 2})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2) }
     ash(g, true)
     const cy = bands[1], cx = W / 2
-    g.fillStyle = '#e8b04a'; g.beginPath(); g.ellipse(cx, cy + 4, 20, 26, 0, 0, 7); g.fill() // chandanam
-    g.fillStyle = '#c3121b'; g.beginPath(); g.arc(cx, cy + 4, 13, 0, 7); g.fill() // kumkum
+    g.fillStyle = '#7b9cea'; g.beginPath(); g.ellipse(cx, cy + 4, 20, 26, 0, 0, 7); g.fill() // chandanam
+    g.fillStyle = '#2445b1'; g.beginPath(); g.arc(cx, cy + 4, 13, 0, 7); g.fill() // kumkum
   })
   map.colorSpace = THREE.SRGBColorSpace
   const rough = canvas(W, H, (g) => { g.fillStyle = 'rgb(38,38,38)'; g.fillRect(0, 0, W, H); ash(g, false); g.fillStyle = '#ddd'; g.beginPath(); g.arc(W / 2, bands[1] + 4, 24, 0, 7); g.fill() })
@@ -62,10 +62,10 @@ function kolamMap() {
     // stone slab joints
     g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 4
     for (let k = 0; k <= S; k += 256) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, S); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(S, k); g.stroke() }
-    const chalk = (w, a = 0.9) => { g.strokeStyle = `rgba(245,240,228,${a})`; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round' }
+    const chalk = (w, a = 0.9) => { g.strokeStyle = `rgba(228, 233, 245,${a})`; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round' }
     g.save(); g.translate(c, c)
     // colour rangoli petals (kumkum, turmeric, leaf)
-    const cols = ['#b3141c', '#e8a41c', '#1f7a3a', '#e8a41c']
+    const cols = ['#2240a5', '#7b9cea', '#1f7a3a', '#7b9cea']
     for (let ring = 0; ring < 2; ring++) {
       const n = ring ? 16 : 12, R0 = ring ? 610 : 430, R1 = ring ? 820 : 600
       for (let i = 0; i < n; i++) {
@@ -77,7 +77,7 @@ function kolamMap() {
     }
     // concentric chalk lines and pulli (dots)
     for (const [R, w] of [[400, 8], [420, 3], [620, 5], [850, 8], [870, 3]]) { chalk(w); g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke() }
-    g.fillStyle = 'rgba(245,240,228,.95)'
+    g.fillStyle = 'rgba(228, 233, 245,.95)'
     for (const [R, n] of [[930, 72], [980, 84]]) for (let i = 0; i < n; i++) { const a = (i / n) * 6.283; g.beginPath(); g.arc(Math.cos(a) * R, Math.sin(a) * R, 7, 0, 7); g.fill() }
     // looping kambi kolam border
     chalk(5); g.beginPath()
@@ -154,12 +154,12 @@ function Lingam() {
     const g = new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 4, curveSegments: 24 })
     g.translate(0, 1.5, 0); g.rotateX(-Math.PI / 2); g.translate(0, 0.74, 0); return g
   }, [])
-  const brass = <meshPhysicalMaterial color="#c08a2e" metalness={1} roughness={0.28} clearcoat={0.6} clearcoatRoughness={0.2} envMapIntensity={1.4} />
+  const brass = <meshPhysicalMaterial color="#84a0e1" metalness={1} roughness={0.28} clearcoat={0.6} clearcoatRoughness={0.2} envMapIntensity={1.4} />
   return (
     <group>
       <mesh geometry={yoni} castShadow receiveShadow>{brass}</mesh>
       <mesh geometry={spout} rotation={[0, Math.PI + 0.65, 0]} castShadow>
-        <meshPhysicalMaterial color="#c08a2e" metalness={1} roughness={0.28} clearcoat={0.6} clearcoatRoughness={0.2} envMapIntensity={1.4} />
+        <meshPhysicalMaterial color="#84a0e1" metalness={1} roughness={0.28} clearcoat={0.6} clearcoatRoughness={0.2} envMapIntensity={1.4} />
       </mesh>
       <mesh geometry={lingam} position={[0, 0.93, 0]} rotation={[0, Math.PI, 0]} castShadow>
         <meshPhysicalMaterial map={map} roughnessMap={rough} roughness={1} metalness={0} clearcoat={1} clearcoatRoughness={0.06} envMapIntensity={1.6} />
@@ -185,7 +185,7 @@ function Garland() {
       const R = strand ? 0.67 : 0.72, y = strand ? 1.58 - 0.34 * Math.pow(Math.abs(Math.sin(a * 1.5)), 0.7) : 1.0
       o.position.set(Math.sin(a) * R, y, Math.cos(a) * R); o.rotation.set(r() * 6, r() * 6, r() * 6)
       const jas = k % 5 === 4; o.scale.setScalar(jas ? 0.62 : 0.9 + r() * 0.25); o.updateMatrix(); m.setMatrixAt(i, o.matrix)
-      m.setColorAt(i, c.set(jas ? '#f5f1e6' : (k % 2 ? '#b8323a' : '#c9a45c')))
+      m.setColorAt(i, c.set(jas ? '#e6ebf5' : (k % 2 ? '#3251b8' : '#8ca3d9')))
     }
     m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.userData.done = true
   }
@@ -202,19 +202,19 @@ function Lamps({ count = LOW ? 7 : 9, R = 2.75 }) {
     <group>
       {pos.map((p, i) => (
         <group key={i} position={p} rotation={[0, -Math.atan2(p[0], p[2]) + Math.PI / 2, 0]}>
-          <mesh geometry={lamp} castShadow receiveShadow><meshStandardMaterial color="#8a3b1c" roughness={0.85} /></mesh>
-          <mesh position={[0.2, 0.12, 0]} rotation={[0, 0, -0.5]}><cylinderGeometry args={[0.035, 0.05, 0.16, 8]} /><meshStandardMaterial color="#8a3b1c" roughness={0.9} /></mesh>
+          <mesh geometry={lamp} castShadow receiveShadow><meshStandardMaterial color="#1c368a" roughness={0.85} /></mesh>
+          <mesh position={[0.2, 0.12, 0]} rotation={[0, 0, -0.5]}><cylinderGeometry args={[0.035, 0.05, 0.16, 8]} /><meshStandardMaterial color="#1c368a" roughness={0.9} /></mesh>
         </group>
       ))}
       <Flames items={flames} gain={2.4} />
-      {(LOW ? [3] : [0, 4, 8]).map((k, j) => <pointLight key={k} ref={(l) => (lights.current[j] = l)} position={[pos[k][0], 0.45, pos[k][2]]} color="#ff8a2a" distance={6} decay={2} intensity={2.6} />)}
+      {(LOW ? [3] : [0, 4, 8]).map((k, j) => <pointLight key={k} ref={(l) => (lights.current[j] = l)} position={[pos[k][0], 0.45, pos[k][2]]} color="#4e6fdb" distance={6} decay={2} intensity={2.6} />)}
     </group>
   )
 }
 
 function Prabhai({ R = 2.45, y = 1.95, z = -1.1 }) {
   const flames = useMemo(() => { const out = [], n = LOW ? 24 : 40; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI; out.push({ pos: [Math.cos(a) * (R + 0.06), y + Math.sin(a) * (R + 0.06), z], scale: 0.62 + 0.18 * Math.sin(a), angle: a - Math.PI / 2, seed: i * 0.61 }) } return out }, [R, y, z])
-  const bronze = <meshPhysicalMaterial color="#b98330" metalness={1} roughness={0.3} clearcoat={0.4} clearcoatRoughness={0.25} />
+  const bronze = <meshPhysicalMaterial color="#86a1df" metalness={1} roughness={0.3} clearcoat={0.4} clearcoatRoughness={0.25} />
   return (
     <group>
       {/* tiruvasi: the Chola-bronze arch of fire behind the deity */}
@@ -235,7 +235,7 @@ function Prabhai({ R = 2.45, y = 1.95, z = -1.1 }) {
 function Petals({ n = LOW ? 36 : 90 }) {
   const ref = useRef()
   const geo = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0, -0.07); s.quadraticCurveTo(0.06, 0, 0, 0.07); s.quadraticCurveTo(-0.06, 0, 0, -0.07); const g = new THREE.ShapeGeometry(s, 8); return g }, [])
-  const st = useMemo(() => { const r = rng(9); return Array.from({ length: n }, () => ({ x: (r() - 0.5) * 9, y: r() * 7, z: (r() - 0.5) * 6 - 0.5, v: 0.25 + r() * 0.35, s: r() * 6, rx: r() * 6, ry: r() * 6, c: r() < 0.7 ? (r() < 0.5 ? '#b8323a' : '#c9a45c') : '#c3121b' })) }, [n])
+  const st = useMemo(() => { const r = rng(9); return Array.from({ length: n }, () => ({ x: (r() - 0.5) * 9, y: r() * 7, z: (r() - 0.5) * 6 - 0.5, v: 0.25 + r() * 0.35, s: r() * 6, rx: r() * 6, ry: r() * 6, c: r() < 0.7 ? (r() < 0.5 ? '#3251b8' : '#8ca3d9') : '#2445b1' })) }, [n])
   const o = useMemo(() => new THREE.Object3D(), [])
   useFrame(({ clock }, dt) => {
     const m = ref.current; if (!m) return; const t = clock.elapsedTime
@@ -315,16 +315,16 @@ export default function Cosmos({ active = true }) {
   return (
     <Canvas frameloop={active ? 'always' : 'never'} shadows={!LOW} dpr={lite ? 1 : [1, 1.5]} camera={{ position: [0, 2.9, 11.4], fov: 34 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
       <PerformanceMonitor flipflops={1} onDecline={() => setLite(true)} onFallback={() => setLite(true)} />
-      <color attach="background" args={['#070a12']} />
-      <fog attach="fog" args={['#070a12', 11, 22]} />
+      <color attach="background" args={['#03050b']} />
+      <fog attach="fog" args={['#03050b', 11, 22]} />
       <ambientLight intensity={0.06} />
-      <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#ffcf9a" castShadow={!lite} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0002} />
-      <pointLight position={[0, 2.4, -1]} color="#ff6a1a" intensity={9} distance={7} />
+      <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#a8bef1" castShadow={!lite} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0002} />
+      <pointLight position={[0, 2.4, -1]} color="#4164d8" intensity={9} distance={7} />
       <Environment resolution={LOW ? 64 : 256} frames={1}>
-        <Lightformer form="rect" intensity={3} color="#ffb070" position={[0, 6, 3]} scale={[8, 2, 1]} rotation-x={Math.PI / 2} />
-        <Lightformer form="rect" intensity={2.4} color="#ff5a1a" position={[-5, 1.5, -2]} scale={[2, 6, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={3} color="#889ee7" position={[0, 6, 3]} scale={[8, 2, 1]} rotation-x={Math.PI / 2} />
+        <Lightformer form="rect" intensity={2.4} color="#4164d8" position={[-5, 1.5, -2]} scale={[2, 6, 1]} rotation-y={Math.PI / 2} />
         <Lightformer form="rect" intensity={1.2} color="#3a3cff" position={[5, 2, 1]} scale={[2, 5, 1]} rotation-y={-Math.PI / 2} />
-        <Lightformer form="ring" intensity={2} color="#ffd08a" position={[0, 2, -6]} scale={3} />
+        <Lightformer form="ring" intensity={2} color="#9ab4ef" position={[0, 2, -6]} scale={3} />
       </Environment>
       <Rig />
       <group position={[0, 0.02, 0]}>

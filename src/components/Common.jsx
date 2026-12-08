@@ -40,7 +40,7 @@ export function Embers({ count = 70 }) {
     // one pre-blurred glow sprite instead of shadowBlur per particle (shadowBlur is very slow)
     const spr = document.createElement('canvas'); spr.width = spr.height = 32
     const sg = spr.getContext('2d'), grd = sg.createRadialGradient(16, 16, 0, 16, 16, 16)
-    grd.addColorStop(0, 'rgba(255,214,140,1)'); grd.addColorStop(0.25, 'rgba(255,140,40,.8)'); grd.addColorStop(1, 'rgba(255,80,20,0)')
+    grd.addColorStop(0, 'rgba(156, 181, 239,1)'); grd.addColorStop(0.25, 'rgba(77, 110, 218,.8)'); grd.addColorStop(1, 'rgba(60, 96, 215,0)')
     sg.fillStyle = grd; sg.fillRect(0, 0, 32, 32)
     let w, h, raf = 0, on = true, ps = []
     const resize = () => { w = cv.width = cv.offsetWidth; h = cv.height = cv.offsetHeight }

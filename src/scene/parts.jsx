@@ -14,7 +14,7 @@ export function Sky() {
   const S = useShared()
   const { scene } = useThree()
   const hemi = useRef(), dir = useRef(), moon = useRef(), sun = useRef(), sunGlow = useRef(), starMat = useRef(), moonGlow = useRef()
-  const cNight = useMemo(() => C('#03040b'), []), cMid = useMemo(() => C('#2b1a3f'), []), cDawn = useMemo(() => C('#e08a52'), [])
+  const cNight = useMemo(() => C('#03040b'), []), cMid = useMemo(() => C('#2b1a3f'), []), cDawn = useMemo(() => C('#5675dc'), [])
   const tmp = useMemo(() => new THREE.Color(), [])
   const stars = useMemo(() => {
     const r = rng(7), n = 1800, p = new Float32Array(n * 3)
@@ -34,7 +34,7 @@ export function Sky() {
     if (!scene.fog) scene.fog = new THREE.Fog(tmp, 45, 160)
     scene.fog.color.copy(tmp)
     if (hemi.current) { hemi.current.intensity = lerp(1.15, 1.4, dawn); hemi.current.color.copy(tmp).lerp(C('#8fa6ff'), 0.45 * (1 - dawn)) }
-    if (dir.current) { dir.current.intensity = lerp(1.0, 1.8, dawn); dir.current.color.lerpColors(C('#9db4ff'), C('#ffb27a'), dawn) }
+    if (dir.current) { dir.current.intensity = lerp(1.0, 1.8, dawn); dir.current.color.lerpColors(C('#9db4ff'), C('#91a5e8'), dawn) }
     if (starMat.current) starMat.current.opacity = Math.max(0, 1 - dawn * 1.25)
     const mt = Math.min(1, Math.max(0, (h - 20.5) / 9.5))
     if (moon.current) { moon.current.position.set(-60 + mt * 40, 95 * Math.sin(Math.PI * mt) + 6, -110 + mt * 30); moon.current.visible = dawn < 0.9 }
@@ -49,12 +49,12 @@ export function Sky() {
       <directionalLight ref={dir} position={[-30, 50, 20]} />
       <points geometry={stars}><pointsMaterial ref={starMat} size={1.7} sizeAttenuation={false} color="#dfe8ff" transparent depthWrite={false} fog={false} /></points>
       <group ref={moon}>
-        <mesh><sphereGeometry args={[4.5, 32, 32]} /><meshBasicMaterial color="#f2f0e6" toneMapped={false} fog={false} /></mesh>
+        <mesh><sphereGeometry args={[4.5, 32, 32]} /><meshBasicMaterial color="#e6eaf2" toneMapped={false} fog={false} /></mesh>
         <sprite ref={moonGlow} scale={[40, 40, 1]}><spriteMaterial map={glow} color="#9db8ff" transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>
       </group>
       <group ref={sun}>
-        <mesh><sphereGeometry args={[6, 32, 32]} /><meshBasicMaterial color="#ffb347" toneMapped={false} fog={false} /></mesh>
-        <sprite ref={sunGlow}><spriteMaterial map={glow} color="#ff9a4a" transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>
+        <mesh><sphereGeometry args={[6, 32, 32]} /><meshBasicMaterial color="#7b9cea" toneMapped={false} fog={false} /></mesh>
+        <sprite ref={sunGlow}><spriteMaterial map={glow} color="#6985e0" transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>
       </group>
     </>
   )
@@ -113,7 +113,7 @@ function kolamGround() {
     g.restore()
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
   }
-  return { map: mk('#15131c', 'rgba(255,214,140,.55)'), glow: mk('#000', '#ffc46b') }
+  return { map: mk('#15131c', 'rgba(156, 181, 239,.55)'), glow: mk('#000', '#80a0ea') }
 }
 
 export function Terrain() {
@@ -129,7 +129,7 @@ export function Terrain() {
     if (scene.background) { u.uSky.value.copy(scene.background); u.uFog.value.copy(scene.background) }
     u.uDeep.value.lerpColors(C('#030b1a'), C('#3a2230'), dawn)
     u.uL.value.lerpVectors(moonL, sunL, dawn).normalize()
-    u.uLC.value.lerpColors(C('#7f9dff'), C('#ffb070'), dawn).multiplyScalar(0.7 + dawn * 1.6)
+    u.uLC.value.lerpColors(C('#7f9dff'), C('#889ee7'), dawn).multiplyScalar(0.7 + dawn * 1.6)
     if (plaza.current) plaza.current.emissiveIntensity = (0.6 + act.crowd * 1.6) * (1 - dawn * 0.6) + Math.sin(clock.elapsedTime * 1.5) * 0.1
   })
   return (
@@ -156,7 +156,7 @@ export function Fireworks({ bursts = 6, per = 160 }) {
     return { geo: g, st: { vel: new Float32Array(N * 3), base: new Float32Array(N * 3), b: Array.from({ length: bursts }, () => ({ t: 99, life: 2.6 })), next: 0 } }
   }, [N, bursts])
   const glow = useMemo(() => glowTexture(), [])
-  const pal = useMemo(() => ['#b8323a', '#c9a45c', '#8fa3c8', '#e9edf3', '#5d74a0', '#c9a45c'].map((h) => C(h)), [])
+  const pal = useMemo(() => ['#3251b8', '#8ca3d9', '#8fa3c8', '#e9edf3', '#5d74a0', '#8ca3d9'].map((h) => C(h)), [])
   useFrame((_, dt) => {
     dt = Math.min(dt, 0.05)
     const { act, dawn } = S.current, p = geo.attributes.position.array, c = geo.attributes.color.array
@@ -209,7 +209,7 @@ export function Palms() {
   }, [])
   const trunk = useMemo(() => new THREE.CylinderGeometry(0.18, 0.3, 1, 6), [])
   const leaf = useMemo(() => { const g = new THREE.ConeGeometry(0.5, 3.4, 4); g.rotateZ(-Math.PI / 2); g.translate(1.7, 0, 0); g.scale(1, 0.18, 1); return g }, [])
-  const mTrunk = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2a2118', roughness: 1 }), [])
+  const mTrunk = useMemo(() => new THREE.MeshStandardMaterial({ color: '#9eaac7', roughness: 1 }), [])
   const mLeaf = useMemo(() => new THREE.MeshStandardMaterial({ color: '#16402a', roughness: 0.9, side: THREE.DoubleSide }), [])
   return (
     <group>
@@ -228,7 +228,7 @@ export function Palms() {
 }
 
 /* ───────────── Trishul ───────────── */
-export function Trishul({ scale = 1, color = '#d9a441', glow = 1 }) {
+export function Trishul({ scale = 1, color = '#7f9ee6', glow = 1 }) {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ color, metalness: 0.9, roughness: 0.28, emissive: color, emissiveIntensity: 0.35 * glow }), [color, glow])
   return (
     <group scale={scale}>
@@ -243,7 +243,7 @@ export function Trishul({ scale = 1, color = '#d9a441', glow = 1 }) {
         </group>
       ))}
       <mesh material={mat} position={[0, 2.9, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.1, 12]} /></mesh>
-      <mesh position={[0.34, 2.45, 0]} rotation={[0, 0, -0.15]}><planeGeometry args={[0.28, 1.4]} /><meshBasicMaterial color="#b3202a" side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0.34, 2.45, 0]} rotation={[0, 0, -0.15]}><planeGeometry args={[0.28, 1.4]} /><meshBasicMaterial color="#2444af" side={THREE.DoubleSide} /></mesh>
     </group>
   )
 }
@@ -257,9 +257,9 @@ function useLedTexture() {
       const g = c.getContext('2d')
       const bg = g.createLinearGradient(0, 0, 0, 400); bg.addColorStop(0, '#1b0e3a'); bg.addColorStop(1, '#4a1766')
       g.fillStyle = bg; g.fillRect(0, 0, 1024, 400)
-      g.strokeStyle = 'rgba(255,200,110,.18)'; g.lineWidth = 2
+      g.strokeStyle = 'rgba(130, 162, 235,.18)'; g.lineWidth = 2
       for (let i = 1; i < 9; i++) { g.beginPath(); g.arc(512, 440, i * 48, Math.PI, 0); g.stroke() }
-      g.textAlign = 'center'; g.fillStyle = '#ffd68a'; g.shadowColor = '#ff9a2f'; g.shadowBlur = 24
+      g.textAlign = 'center'; g.fillStyle = '#9ab4ef'; g.shadowColor = '#7b9cea'; g.shadowBlur = 24
       g.font = '800 118px "Anek Tamil", sans-serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
       g.font = '800 54px Cinzel, serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
       g.font = '600 28px Manrope, sans-serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
@@ -277,7 +277,7 @@ export function MainStage() {
   const led = useLedTexture()
   const beams = useRef([]), screenMat = useRef(), ring = useRef()
   const beamGeo = useMemo(() => { const g = new THREE.ConeGeometry(2.6, 46, 24, 1, true); g.rotateX(Math.PI); g.translate(0, 23, 0); return g }, [])
-  const cols = ['#c9a45c', '#7d93b8', '#e9edf3', '#b8323a', '#c9a45c', '#9fb1cf', '#7d93b8', '#e9edf3']
+  const cols = ['#8ca3d9', '#7d93b8', '#e9edf3', '#3251b8', '#8ca3d9', '#9fb1cf', '#7d93b8', '#e9edf3']
   useFrame(({ clock }) => {
     const t = clock.elapsedTime, a = S.current.act.main
     beams.current.forEach((b, i) => {
@@ -293,7 +293,7 @@ export function MainStage() {
   return (
     <group position={[-17, 0, 0]}>
       <mesh position={[0, 0.7, 0]}><boxGeometry args={[9, 1.4, 17]} /><meshStandardMaterial color="#1b1824" roughness={0.6} metalness={0.3} /></mesh>
-      <mesh position={[4.52, 0.7, 0]}><boxGeometry args={[0.06, 0.18, 17]} /><meshBasicMaterial color="#d9a441" toneMapped={false} /></mesh>
+      <mesh position={[4.52, 0.7, 0]}><boxGeometry args={[0.06, 0.18, 17]} /><meshBasicMaterial color="#7f9ee6" toneMapped={false} /></mesh>
       <mesh position={[-3.35, 7.2, 0]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[14, 5.5]} />
         <meshStandardMaterial ref={screenMat} map={led} emissiveMap={led} emissive="#ffffff" emissiveIntensity={0.8} toneMapped={false} />
@@ -304,7 +304,7 @@ export function MainStage() {
       <mesh position={[1.1, 9.5, 0]}><boxGeometry args={[0.35, 0.35, 16]} /><meshStandardMaterial color="#3a3745" metalness={0.8} roughness={0.35} /></mesh>
       <group position={[-1.2, 10.4, 0]} rotation={[0, Math.PI / 2, 0]}>
         <Trishul scale={1.55} />
-        <mesh ref={ring} position={[0, 3.9, 0]}><torusGeometry args={[3.6, 0.07, 8, 80]} /><meshBasicMaterial color="#ffb347" toneMapped={false} /></mesh>
+        <mesh ref={ring} position={[0, 3.9, 0]}><torusGeometry args={[3.6, 0.07, 8, 80]} /><meshBasicMaterial color="#7b9cea" toneMapped={false} /></mesh>
       </group>
       {[-9.4, 9.4].map((z) => (
         <group key={z} position={[1.4, 1.4, z]}>
@@ -335,7 +335,7 @@ export function Crowd({ count = 900 }) {
   }, [count])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   useEffect(() => {
-    const cs = ['#e9edf3', '#e6a24a', '#d97a3a', '#f0c9e6', '#cfd9ff', '#f7e08a']
+    const cs = ['#e9edf3', '#7b9cea', '#3c60d7', '#f0c9e6', '#cfd9ff', '#93aeee']
     data.forEach((d, i) => body.current.setColorAt(i, C(cs[i % cs.length])))
     body.current.instanceColor.needsUpdate = true
   }, [data])
@@ -360,7 +360,7 @@ export function Crowd({ count = 900 }) {
         <capsuleGeometry args={[0.24, 0.62, 2, 6]} /><meshStandardMaterial roughness={0.8} />
       </instancedMesh>
       <instancedMesh ref={lamp} args={[undefined, undefined, count]}>
-        <sphereGeometry args={[0.1, 6, 6]} /><meshBasicMaterial color="#ffc46b" toneMapped={false} transparent />
+        <sphereGeometry args={[0.1, 6, 6]} /><meshBasicMaterial color="#80a0ea" toneMapped={false} transparent />
       </instancedMesh>
     </group>
   )
@@ -394,18 +394,18 @@ export function Puja() {
     <group position={[-3, 0, -14]}>
       <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[6.2, 6.6, 0.4, 48]} /><meshStandardMaterial color="#2a2438" roughness={0.7} /></mesh>
       <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[3.5, 3.8, 0.4, 48]} /><meshStandardMaterial color="#3a3148" roughness={0.6} /></mesh>
-      <mesh geometry={lathe} position={[0, 0.65, 0]}><meshStandardMaterial ref={lingam} color="#3a3a4a" emissive="#ffb347" emissiveIntensity={0.4} roughness={0.35} metalness={0.4} /></mesh>
-      {[0, 1, 2, 3].map((i) => { const a = (i / 4) * Math.PI * 2 + Math.PI / 4; return (<mesh key={i} position={[Math.cos(a) * 5.2, 3.2, Math.sin(a) * 5.2]}><cylinderGeometry args={[0.28, 0.34, 6, 10]} /><meshStandardMaterial color="#6d4a2b" roughness={0.8} /></mesh>) })}
-      <mesh position={[0, 7.6, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[7.4, 2.4, 4]} /><meshStandardMaterial color="#7a3a1d" roughness={0.8} /></mesh>
-      <mesh position={[0, 9.1, 0]}><coneGeometry args={[0.35, 1.4, 8]} /><meshStandardMaterial color="#d9a441" metalness={0.9} roughness={0.3} /></mesh>
+      <mesh geometry={lathe} position={[0, 0.65, 0]}><meshStandardMaterial ref={lingam} color="#3a3a4a" emissive="#7b9cea" emissiveIntensity={0.4} roughness={0.35} metalness={0.4} /></mesh>
+      {[0, 1, 2, 3].map((i) => { const a = (i / 4) * Math.PI * 2 + Math.PI / 4; return (<mesh key={i} position={[Math.cos(a) * 5.2, 3.2, Math.sin(a) * 5.2]}><cylinderGeometry args={[0.28, 0.34, 6, 10]} /><meshStandardMaterial color="#91a5d4" roughness={0.8} /></mesh>) })}
+      <mesh position={[0, 7.6, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[7.4, 2.4, 4]} /><meshStandardMaterial color="#1d337a" roughness={0.8} /></mesh>
+      <mesh position={[0, 9.1, 0]}><coneGeometry args={[0.35, 1.4, 8]} /><meshStandardMaterial color="#7f9ee6" metalness={0.9} roughness={0.3} /></mesh>
       {Array.from({ length: 28 }).map((_, i) => { const a = (i / 28) * Math.PI * 2, r = 5.9; return (
         <group key={i} position={[Math.cos(a) * r, 0.5, Math.sin(a) * r]}>
-          <mesh><cylinderGeometry args={[0.18, 0.12, 0.12, 8]} /><meshStandardMaterial color="#8a4a22" /></mesh>
-          <mesh ref={(el) => (flames.current[i] = el)} position={[0, 0.22, 0]}><sphereGeometry args={[0.12, 8, 8]} /><meshBasicMaterial color="#ffb347" toneMapped={false} /></mesh>
+          <mesh><cylinderGeometry args={[0.18, 0.12, 0.12, 8]} /><meshStandardMaterial color="#223a8a" /></mesh>
+          <mesh ref={(el) => (flames.current[i] = el)} position={[0, 0.22, 0]}><sphereGeometry args={[0.12, 8, 8]} /><meshBasicMaterial color="#7b9cea" toneMapped={false} /></mesh>
         </group>) })}
-      <sprite ref={aura} position={[0, 2, 0]}><spriteMaterial map={glow} color="#ff9d3b" transparent depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>
-      <points ref={sparks} geometry={spark} position={[0, 0.5, 0]}><pointsMaterial size={0.22} color="#ffcf7a" transparent depthWrite={false} blending={THREE.AdditiveBlending} /></points>
-      <pointLight position={[0, 3, 0]} color="#ff9d3b" intensity={90} distance={24} />
+      <sprite ref={aura} position={[0, 2, 0]}><spriteMaterial map={glow} color="#7b9cea" transparent depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>
+      <points ref={sparks} geometry={spark} position={[0, 0.5, 0]}><pointsMaterial size={0.22} color="#8da9ec" transparent depthWrite={false} blending={THREE.AdditiveBlending} /></points>
+      <pointLight position={[0, 3, 0]} color="#7b9cea" intensity={90} distance={24} />
     </group>
   )
 }
@@ -425,19 +425,19 @@ export function DanceStage() {
   return (
     <group position={[-4, 0, 14]}>
       <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[5, 5.3, 0.7, 48]} /><meshStandardMaterial color="#201b2c" roughness={0.5} metalness={0.3} /></mesh>
-      <mesh ref={edge} position={[0, 0.72, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[5, 0.07, 6, 70]} /><meshBasicMaterial color="#ffb347" toneMapped={false} /></mesh>
+      <mesh ref={edge} position={[0, 0.72, 0]} rotation-x={Math.PI / 2}><torusGeometry args={[5, 0.07, 6, 70]} /><meshBasicMaterial color="#7b9cea" toneMapped={false} /></mesh>
       <mesh position={[0, 0.72, 0]} rotation-x={-Math.PI / 2}><ringGeometry args={[1.2, 3.8, 48, 1]} /><meshBasicMaterial color="#6a2a8a" transparent opacity={0.35} side={THREE.DoubleSide} /></mesh>
       <group ref={dancers} position={[0, 0.7, 0]}>
         {Array.from({ length: 7 }).map((_, i) => { const a = (i / 7) * Math.PI * 2; return (
           <group key={i} position={[Math.cos(a) * 2.6, 0, Math.sin(a) * 2.6]} rotation={[0, -a, 0]}>
-            <mesh position={[0, 0.95, 0]}><capsuleGeometry args={[0.2, 0.9, 3, 8]} /><meshStandardMaterial color={i % 2 ? '#d9a441' : '#c0392b'} emissive={i % 2 ? '#6a4a10' : '#5a1010'} /></mesh>
-            <mesh position={[0, 1.95, 0]}><sphereGeometry args={[0.2, 10, 10]} /><meshStandardMaterial color="#d6a47e" /></mesh>
-            <mesh ref={(el) => (arms.current[i] = el)} position={[0, 1.45, 0]}><boxGeometry args={[1.4, 0.07, 0.07]} /><meshStandardMaterial color="#d6a47e" /></mesh>
+            <mesh position={[0, 0.95, 0]}><capsuleGeometry args={[0.2, 0.9, 3, 8]} /><meshStandardMaterial color={i % 2 ? '#7f9ee6' : '#2b4ec0'} emissive={i % 2 ? '#7b9cea' : '#122258'} /></mesh>
+            <mesh position={[0, 1.95, 0]}><sphereGeometry args={[0.2, 10, 10]} /><meshStandardMaterial color="#7e93d6" /></mesh>
+            <mesh ref={(el) => (arms.current[i] = el)} position={[0, 1.45, 0]}><boxGeometry args={[1.4, 0.07, 0.07]} /><meshStandardMaterial color="#7e93d6" /></mesh>
           </group>) })}
       </group>
-      <mesh ref={ring} position={[0, 7, -5.2]}><torusGeometry args={[2.6, 0.06, 8, 60]} /><meshBasicMaterial color="#ffb347" toneMapped={false} /></mesh>
+      <mesh ref={ring} position={[0, 7, -5.2]}><torusGeometry args={[2.6, 0.06, 8, 60]} /><meshBasicMaterial color="#7b9cea" toneMapped={false} /></mesh>
       <mesh position={[0, 3.4, -5.2]}><boxGeometry args={[0.25, 6.4, 0.25]} /><meshStandardMaterial color="#3a3148" /></mesh>
-      <pointLight position={[0, 5, 0]} color="#ff7ab0" intensity={55} distance={20} />
+      <pointLight position={[0, 5, 0]} color="#91a5e8" intensity={55} distance={20} />
     </group>
   )
 }
@@ -449,7 +449,7 @@ export function Sunrise() {
   const rows = useMemo(() => { const a = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 15; c++) a.push([13 - r * 1.2, (c - 7) * 1.35 - (r % 2) * 0.3 + 2, (r + c) % 3]); return a }, [])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   useEffect(() => {
-    rows.forEach(([x, z, k], i) => { dummy.position.set(x, 0.04, z); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.updateMatrix(); mats.current.setMatrixAt(i, dummy.matrix); mats.current.setColorAt(i, C(['#e8923a', '#f3ead8', '#b86a2a'][k])) })
+    rows.forEach(([x, z, k], i) => { dummy.position.set(x, 0.04, z); dummy.rotation.set(-Math.PI / 2, 0, 0); dummy.updateMatrix(); mats.current.setMatrixAt(i, dummy.matrix); mats.current.setColorAt(i, C(['#7b9cea', '#d8e0f3', '#2a4bb8'][k])) })
     mats.current.instanceMatrix.needsUpdate = true; mats.current.instanceColor.needsUpdate = true
   }, [rows, dummy])
   useFrame(({ clock }) => { const a = S.current.act.sunrise; if (gate.current) gate.current.material.color.setHSL(0.08, 1, 0.3 + a * 0.35 + Math.sin(clock.elapsedTime * 2) * 0.03) })
@@ -457,11 +457,11 @@ export function Sunrise() {
     <group>
       <instancedMesh ref={mats} args={[undefined, undefined, rows.length]}><planeGeometry args={[0.7, 1.7]} /><meshStandardMaterial roughness={1} side={THREE.DoubleSide} /></instancedMesh>
       <group position={[18.5, 0, 2]} rotation={[0, Math.PI / 2, 0]}>
-        <mesh ref={gate} position={[0, 5.2, 0]}><torusGeometry args={[4.6, 0.14, 10, 80]} /><meshBasicMaterial color="#ffb347" toneMapped={false} /></mesh>
-        <mesh position={[-4.6, 2.6, 0]}><cylinderGeometry args={[0.18, 0.22, 5.2, 8]} /><meshStandardMaterial color="#d9a441" metalness={0.8} roughness={0.3} /></mesh>
-        <mesh position={[4.6, 2.6, 0]}><cylinderGeometry args={[0.18, 0.22, 5.2, 8]} /><meshStandardMaterial color="#d9a441" metalness={0.8} roughness={0.3} /></mesh>
+        <mesh ref={gate} position={[0, 5.2, 0]}><torusGeometry args={[4.6, 0.14, 10, 80]} /><meshBasicMaterial color="#7b9cea" toneMapped={false} /></mesh>
+        <mesh position={[-4.6, 2.6, 0]}><cylinderGeometry args={[0.18, 0.22, 5.2, 8]} /><meshStandardMaterial color="#7f9ee6" metalness={0.8} roughness={0.3} /></mesh>
+        <mesh position={[4.6, 2.6, 0]}><cylinderGeometry args={[0.18, 0.22, 5.2, 8]} /><meshStandardMaterial color="#7f9ee6" metalness={0.8} roughness={0.3} /></mesh>
       </group>
-      <pointLight position={[14, 3, 2]} color="#ffa05a" intensity={40} distance={22} />
+      <pointLight position={[14, 3, 2]} color="#768fe3" intensity={40} distance={22} />
     </group>
   )
 }
@@ -473,12 +473,12 @@ export function Food() {
     <group position={[4, 0, -14]}>
       {[0, 1, 2, 3, 4].map((i) => (
         <group key={i} position={[i * 4 - 2, 0, i % 2 ? 2.5 : 0]}>
-          <mesh position={[0, 1.1, 0]}><boxGeometry args={[3, 2.2, 2.2]} /><meshStandardMaterial color="#3b2c24" roughness={0.9} /></mesh>
-          <mesh position={[0, 2.7, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[2.5, 1, 4]} /><meshStandardMaterial color={['#e8923a', '#b3202a', '#d9a441', '#6a2a8a', '#2a7a6a'][i]} /></mesh>
-          <mesh position={[0, 1.4, 1.12]}><planeGeometry args={[2.2, 0.9]} /><meshBasicMaterial color="#ffd68a" toneMapped={false} /></mesh>
+          <mesh position={[0, 1.1, 0]}><boxGeometry args={[3, 2.2, 2.2]} /><meshStandardMaterial color="#24293b" roughness={0.9} /></mesh>
+          <mesh position={[0, 2.7, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[2.5, 1, 4]} /><meshStandardMaterial color={['#7b9cea', '#2444af', '#7f9ee6', '#6a2a8a', '#2a7a6a'][i]} /></mesh>
+          <mesh position={[0, 1.4, 1.12]}><planeGeometry args={[2.2, 0.9]} /><meshBasicMaterial color="#9ab4ef" toneMapped={false} /></mesh>
         </group>))}
-      <group position={[0, 0, -3]}>{bulbs.map((b, i) => (<mesh key={i} position={b}><sphereGeometry args={[0.12, 6, 6]} /><meshBasicMaterial color="#ffd27a" toneMapped={false} /></mesh>))}</group>
-      <pointLight position={[8, 4, 0]} color="#ffb060" intensity={50} distance={22} />
+      <group position={[0, 0, -3]}>{bulbs.map((b, i) => (<mesh key={i} position={b}><sphereGeometry args={[0.12, 6, 6]} /><meshBasicMaterial color="#8da9ec" toneMapped={false} /></mesh>))}</group>
+      <pointLight position={[8, 4, 0]} color="#7b9cea" intensity={50} distance={22} />
     </group>
   )
 }
@@ -488,10 +488,10 @@ export function Vip() {
   return (
     <group position={[-16, 0, -11]}>
       <mesh position={[0, 0.9, 0]}><boxGeometry args={[7, 1.8, 5]} /><meshStandardMaterial color="#201b2c" roughness={0.5} metalness={0.4} /></mesh>
-      <mesh position={[0, 3.9, 0]}><boxGeometry args={[7.4, 0.2, 5.4]} /><meshStandardMaterial color="#d9a441" metalness={0.9} roughness={0.3} /></mesh>
-      {[[-3.4, -2.4], [3.4, -2.4], [-3.4, 2.4], [3.4, 2.4]].map(([x, z], i) => (<mesh key={i} position={[x, 2.85, z]}><cylinderGeometry args={[0.12, 0.12, 2.1, 8]} /><meshStandardMaterial color="#d9a441" metalness={0.9} roughness={0.3} /></mesh>))}
+      <mesh position={[0, 3.9, 0]}><boxGeometry args={[7.4, 0.2, 5.4]} /><meshStandardMaterial color="#7f9ee6" metalness={0.9} roughness={0.3} /></mesh>
+      {[[-3.4, -2.4], [3.4, -2.4], [-3.4, 2.4], [3.4, 2.4]].map(([x, z], i) => (<mesh key={i} position={[x, 2.85, z]}><cylinderGeometry args={[0.12, 0.12, 2.1, 8]} /><meshStandardMaterial color="#7f9ee6" metalness={0.9} roughness={0.3} /></mesh>))}
       <mesh position={[0, 2.8, 0]}><boxGeometry args={[6.4, 1.8, 4.4]} /><meshStandardMaterial color="#88b6ff" transparent opacity={0.12} roughness={0.1} metalness={0.8} depthWrite={false} /></mesh>
-      <pointLight position={[0, 3, 0]} color="#ffd68a" intensity={30} distance={14} />
+      <pointLight position={[0, 3, 0]} color="#9ab4ef" intensity={30} distance={14} />
     </group>
   )
 }
@@ -502,16 +502,16 @@ export function Gate() {
   let y = 1.8
   return (
     <group position={[-26, 0, 15]} rotation={[0, -0.5, 0]}>
-      <mesh position={[0, 0.9, 0]}><boxGeometry args={[7.2, 1.8, 4]} /><meshStandardMaterial color="#8b5a34" roughness={0.9} /></mesh>
+      <mesh position={[0, 0.9, 0]}><boxGeometry args={[7.2, 1.8, 4]} /><meshStandardMaterial color="#34488b" roughness={0.9} /></mesh>
       <mesh position={[0, 0.9, 2.02]}><boxGeometry args={[2.2, 1.6, 0.1]} /><meshBasicMaterial color="#120c08" /></mesh>
       {tiers.map(([w, h], i) => { const cy = y + h / 2; y += h; return (
         <group key={i}>
-          <mesh position={[0, cy, 0]}><boxGeometry args={[w, h, w * 0.5]} /><meshStandardMaterial color={['#a8643a', '#c47a45', '#d98e55', '#e8a063', '#f0b070', '#f7c080'][i]} roughness={0.85} /></mesh>
-          <mesh position={[0, cy, w * 0.26]}><boxGeometry args={[w * 0.55, h * 0.45, 0.08]} /><meshBasicMaterial color="#ffd68a" toneMapped={false} /></mesh>
+          <mesh position={[0, cy, 0]}><boxGeometry args={[w, h, w * 0.5]} /><meshStandardMaterial color={['#3a54a8', '#4563c4', '#5574d9', '#6a86e1', '#7b9cea', '#8ba8ec'][i]} roughness={0.85} /></mesh>
+          <mesh position={[0, cy, w * 0.26]}><boxGeometry args={[w * 0.55, h * 0.45, 0.08]} /><meshBasicMaterial color="#9ab4ef" toneMapped={false} /></mesh>
         </group>) })}
-      <mesh position={[0, y + 0.55, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.55, 0.55, 2.4, 14]} /><meshStandardMaterial color="#d9a441" metalness={0.8} roughness={0.35} /></mesh>
-      {[-0.7, 0, 0.7].map((x) => (<mesh key={x} position={[x, y + 1.5, 0]}><coneGeometry args={[0.12, 0.6, 8]} /><meshStandardMaterial color="#ffd68a" emissive="#ffb347" /></mesh>))}
-      <pointLight position={[0, 3, 4]} color="#ffb060" intensity={60} distance={20} />
+      <mesh position={[0, y + 0.55, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.55, 0.55, 2.4, 14]} /><meshStandardMaterial color="#7f9ee6" metalness={0.8} roughness={0.35} /></mesh>
+      {[-0.7, 0, 0.7].map((x) => (<mesh key={x} position={[x, y + 1.5, 0]}><coneGeometry args={[0.12, 0.6, 8]} /><meshStandardMaterial color="#9ab4ef" emissive="#7b9cea" /></mesh>))}
+      <pointLight position={[0, 3, 4]} color="#7b9cea" intensity={60} distance={20} />
     </group>
   )
 }
@@ -523,7 +523,7 @@ export function Paths() {
     const route = [['gate', 'crowd'], ['crowd', 'main'], ['crowd', 'puja'], ['crowd', 'dance'], ['puja', 'food'], ['crowd', 'sunrise'], ['main', 'vip']]
     return route.map(([a, b]) => { const A = p(a), B = p(b); const m = A.clone().add(B).multiplyScalar(0.5); return new THREE.QuadraticBezierCurve3(A, m, B).getPoints(30) })
   }, [])
-  return <group>{lines.map((pts, i) => (<Line key={i} points={pts} color="#ffb347" lineWidth={1.4} transparent opacity={0.3} dashed dashSize={0.8} gapSize={0.6} />))}</group>
+  return <group>{lines.map((pts, i) => (<Line key={i} points={pts} color="#7b9cea" lineWidth={1.4} transparent opacity={0.3} dashed dashSize={0.8} gapSize={0.6} />))}</group>
 }
 
 /* ───────────── Clickable pins ───────────── */
