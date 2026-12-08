@@ -38,7 +38,7 @@ export default {
   'Authentic audience': 'සැබෑ ප්‍රේක්ෂකයින්',
   'Direct connection with Tamil communities in Sri Lanka and the diaspora.': 'ශ්‍රී ලංකාවේ සහ විදෙස්ගත දෙමළ ප්‍රජාවන් සමඟ සෘජු සම්බන්ධතාවක්.',
   'Title Partner': 'ප්‍රධාන අනුග්‍රාහක', 'Gold Partner': 'රන් අනුග්‍රාහක', 'Community Partner': 'ප්‍රජා අනුග්‍රාහක', 'slot': 'ස්ථානය', 'slots': 'ස්ථාන', 'Headline': 'ප්‍රමුඛ',
-  'Festival named “Maha Shiva Rathi · presented by you”': 'උත්සවය “මහා ශිව රාත්‍රී · ඉදිරිපත් කරන්නේ ඔබ” ලෙස නම් කෙරේ',
+  'Festival named “Maha Shiva Rathri · presented by you”': 'උත්සවය “මහා ශිව රාත්‍රී · ඉදිරිපත් කරන්නේ ඔබ” ලෙස නම් කෙරේ',
   'Branding on the main-stage trishul LED & all media': 'ප්‍රධාන වේදිකාවේ ත්‍රිශූල LED සහ සියලු මාධ්‍යවල ඔබේ සන්නාමය',
   'Dedicated hospitality lounge & stage-side seating': 'වෙන්වූ ආගන්තුක විවේකාගාරයක් සහ වේදිකාව අසල ආසන',
   'Speaking moment at the opening aarti': 'ආරම්භක ආරතියේදී කතා කිරීමට අවස්ථාවක්',

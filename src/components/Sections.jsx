@@ -140,7 +140,7 @@ export function Venue() {
 /* ───────────── Partners ───────────── */
 export function Partner() {
   const { t } = useLang()
-  const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Maha Shiva Rathi · partnership enquiry')}&body=${encodeURIComponent('Hello,\n\nI would like to receive the partnership deck for Maha Shiva Rathi.\n\nName:\nCompany:\nPhone:\n')}`
+  const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Maha Shiva Rathri · partnership enquiry')}&body=${encodeURIComponent('Hello,\n\nI would like to receive the partnership deck for Maha Shiva Rathri.\n\nName:\nCompany:\nPhone:\n')}`
   return (
     <section id="partner" className="section partner">
       <div className="wrap">
@@ -175,7 +175,7 @@ export function Join() {
     e.preventDefault()
     const f = Object.fromEntries(new FormData(e.currentTarget))
     const body = `Name: ${f.name}\nRole: ${f.role}\nEmail: ${f.email}\nPhone: ${f.phone}\nLink (portfolio / video): ${f.link}\n\n${f.msg}`
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Maha Shiva Rathi · ' + f.role)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Maha Shiva Rathri · ' + f.role)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
   return (
@@ -210,9 +210,9 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="om-wrap"><KolamRosette size={360} /><div className="om-big">ஓம்</div></div>
-      <p>MAHA SHIVA RATHI</p>
+      <p>MAHA SHIVA RATHRI</p>
       <p className="muted">{t('A festival of Tamil music, dance & devotion · Trincomalee, Sri Lanka')}</p>
-      <p className="muted small">© {new Date().getFullYear()} Maha Shiva Rathi. {t('All rights reserved.')}</p>
+      <p className="muted small">© {new Date().getFullYear()} Maha Shiva Rathri. {t('All rights reserved.')}</p>
     </footer>
   )
 }

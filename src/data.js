@@ -159,7 +159,7 @@ export const PILLARS = [
 ]
 
 export const TIERS = [
-  { name: 'Title Partner', ta: 'தலைமை ஆதரவாளர்', slots: 1, perks: ['Festival named “Maha Shiva Rathi · presented by you”', 'Branding on the main-stage trishul LED & all media', 'Dedicated hospitality lounge & stage-side seating', 'Speaking moment at the opening aarti', 'Full content rights & a custom activation'], hot: true },
+  { name: 'Title Partner', ta: 'தலைமை ஆதரவாளர்', slots: 1, perks: ['Festival named “Maha Shiva Rathri · presented by you”', 'Branding on the main-stage trishul LED & all media', 'Dedicated hospitality lounge & stage-side seating', 'Speaking moment at the opening aarti', 'Full content rights & a custom activation'], hot: true },
   { name: 'Gold Partner', ta: 'தங்க ஆதரவாளர்', slots: 3, perks: ['Logo on stage screens & entrance gopuram', 'Branded zone (food court or dance stage)', 'Lounge passes & social-media features'] },
   { name: 'Community Partner', ta: 'சமூக ஆதரவாளர்', slots: 10, perks: ['Logo on website, programme & signage', 'Complimentary passes', 'Thank-you mention in the closing blessing'] },
 ]

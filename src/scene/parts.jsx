@@ -243,7 +243,7 @@ function useLedTexture() {
       for (let i = 1; i < 9; i++) { g.beginPath(); g.arc(512, 440, i * 48, Math.PI, 0); g.stroke() }
       g.textAlign = 'center'; g.fillStyle = '#9ab4ef'; g.shadowColor = '#7b9cea'; g.shadowBlur = 24
       g.font = '800 118px "Noto Serif Tamil", serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
-      g.font = '72px "Berkshire Swash", serif'; g.fillText('Maha Shiva Rathi', 512, 290)
+      g.font = '72px "Berkshire Swash", serif'; g.fillText('Maha Shiva Rathri', 512, 290)
       g.font = '500 26px "Poppins", sans-serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
       tex.needsUpdate = true
     }

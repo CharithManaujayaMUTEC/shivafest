@@ -39,7 +39,7 @@ export function Nav() {
   return (
     <header className={`nav ${solid ? 'solid' : ''} ${hide && !open ? 'hide' : ''}`}>
       <motion.div className="progress" style={{ scaleX: prog }} />
-      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span><Trishul size={22} color="#000" /></span> MAHA SHIVA RATHI</button>
+      <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span><Trishul size={22} color="#000" /></span> MAHA SHIVA RATHRI</button>
       <nav className={open ? 'open' : ''}>
         {NAV.map(([id, label]) => (<button key={id} className={on === id ? 'on' : ''} onClick={() => go(id)}>{t(label)}</button>))}
       </nav>
@@ -77,8 +77,8 @@ export default function Hero({ onReady }) {
       <div className="hero-shade" />
       <Embers count={60} />
       <motion.div className="hero-copy solo" style={{ opacity: fade, y: lift }}>
-        <h1 aria-label="Maha Shiva Rathi">
-          <span className="h1-en"><Letters words={[['Maha'], ['Shiva', true], ['Rathi']]} delay={2.7} /></span>
+        <h1 aria-label="Maha Shiva Rathri">
+          <span className="h1-en"><Letters words={[['Maha'], ['Shiva', true], ['Rathri']]} delay={2.7} /></span>
         </h1>
       </motion.div>
       <button className="sound solo" onClick={toggle} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>

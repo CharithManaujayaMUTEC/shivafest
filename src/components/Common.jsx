@@ -95,7 +95,7 @@ export function Loader({ ready }) {
           <Embers count={40} />
           <motion.div className="om" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }}>ஓம்</motion.div>
           <div className="loader-t">மகா சிவராத்திரி</div>
-          <div className="loader-s">MAHA SHIVA RATHI</div>
+          <div className="loader-s">MAHA SHIVA RATHRI</div>
           <div className="loader-bar"><i style={{ width: `${p}%` }} /></div>
           <div className="loader-p">{p}%</div>
         </motion.div>

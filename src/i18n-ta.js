@@ -16,7 +16,7 @@ export default {
   // about
   'The vision': 'நோக்கம்',
   'One night. *Nine hours.* A whole culture awake.': 'ஒரே இரவு. *ஒன்பது மணி நேரம்.* ஒரு முழு கலாச்சாரமும் விழித்திருக்கிறது.',
-  'Maha Shiva Rathi is a festival of devotion and sound built for Tamil musicians, dancers and artists · held on the night of Shivaratri in Trincomalee, the ancient port city of Koneswaram.': 'மகா சிவராத்திரி என்பது தமிழ் இசைக் கலைஞர்கள், நடனக் கலைஞர்கள், படைப்பாளிகளுக்காக உருவாக்கப்பட்ட பக்தியும் இசையும் நிறைந்த விழா · கோணேஸ்வரத்தின் பழம்பெரும் துறைமுக நகரான திருகோணமலையில் சிவராத்திரி இரவன்று நடைபெறுகிறது.',
+  'Maha Shiva Rathri is a festival of devotion and sound built for Tamil musicians, dancers and artists · held on the night of Shivaratri in Trincomalee, the ancient port city of Koneswaram.': 'மகா சிவராத்திரி என்பது தமிழ் இசைக் கலைஞர்கள், நடனக் கலைஞர்கள், படைப்பாளிகளுக்காக உருவாக்கப்பட்ட பக்தியும் இசையும் நிறைந்த விழா · கோணேஸ்வரத்தின் பழம்பெரும் துறைமுக நகரான திருகோணமலையில் சிவராத்திரி இரவன்று நடைபெறுகிறது.',
   'We open with lamps and the abhishekam, let the whole crowd chant, then hand the night to a live band, classical dance and modern rhythm · before walking to the sea to greet the sun together.': 'தீபங்களுடனும் அபிஷேகத்துடனும் தொடங்கி, அனைவரும் ஒன்றாக மந்திரம் ஜபித்து, பின்னர் இரவை நேரடி இசைக்குழு, பாரம்பரிய நடனம், நவீன தாளத்திடம் ஒப்படைத்து · இறுதியில் கடலுக்கு நடந்து சென்று ஒன்றாகச் சூரியனை வரவேற்போம்.',
   'Heritage': 'பாரம்பரியம்', 'Sacred Place': 'புனித இடம்', 'Community': 'சமூகம்',
   'A celebration of Tamil devotional arts · Bharatanatyam, bhajan, carnatic and folk traditions · passed on to a new generation.': 'தமிழ் பக்திக் கலைகளின் கொண்டாட்டம் · பரதநாட்டியம், பஜனை, கர்நாடக இசை, நாட்டார் மரபுகள் · புதிய தலைமுறைக்குக் கடத்தப்படுகிறது.',
@@ -116,7 +116,7 @@ export default {
   'Authentic audience': 'உண்மையான பார்வையாளர்கள்',
   'Direct connection with Tamil communities in Sri Lanka and the diaspora.': 'இலங்கையிலும் புலம்பெயர் நாடுகளிலும் உள்ள தமிழ்ச் சமூகங்களுடன் நேரடித் தொடர்பு.',
   'Title Partner': 'முதன்மை ஆதரவாளர்', 'Gold Partner': 'தங்க ஆதரவாளர்', 'Community Partner': 'சமூக ஆதரவாளர்', 'slot': 'இடம்', 'slots': 'இடங்கள்', 'Headline': 'முதன்மை',
-  'Festival named “Maha Shiva Rathi · presented by you”': 'விழா “மகா சிவராத்திரி · வழங்குபவர்: நீங்கள்” எனப் பெயரிடப்படும்',
+  'Festival named “Maha Shiva Rathri · presented by you”': 'விழா “மகா சிவராத்திரி · வழங்குபவர்: நீங்கள்” எனப் பெயரிடப்படும்',
   'Branding on the main-stage trishul LED & all media': 'பிரதான மேடை திரிசூல LED மற்றும் அனைத்து ஊடகங்களிலும் உங்கள் பெயர்',
   'Dedicated hospitality lounge & stage-side seating': 'தனி உபசரிப்பு மண்டபம் & மேடையருகே இருக்கைகள்',
   'Speaking moment at the opening aarti': 'தொடக்க ஆரத்தியில் உரையாற்ற வாய்ப்பு',
