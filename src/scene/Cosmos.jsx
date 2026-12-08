@@ -120,9 +120,9 @@ const flameMat = () => new THREE.ShaderMaterial({
       float d = abs(x) / max(w, 1e-3);
       float body = (1.0 - smoothstep(0.55, 1.0, d)) * smoothstep(0.0, 0.06, y) * (1.0 - smoothstep(0.75, 1.0, y + nz * 0.25));
       float core = (1.0 - smoothstep(0.0, 0.55, d)) * (1.0 - smoothstep(0.2, 0.7, y));
-      vec3 col = mix(vec3(0.85, 0.12, 0.01), vec3(1.0, 0.38, 0.04), body);
-      col = mix(col, vec3(1.0, 0.72, 0.32), core * 0.85);
-      col += vec3(0.05, 0.12, 0.6) * (1.0 - smoothstep(0.0, 0.14, y)) * core;
+      vec3 col = mix(vec3(0.06, 0.16, 0.85), vec3(0.32, 0.52, 1.0), body);
+      col = mix(col, vec3(0.86, 0.92, 1.0), core * 0.85);
+      col += vec3(0.25, 0.1, 0.6) * (1.0 - smoothstep(0.0, 0.14, y)) * core;
       float a = body * (0.55 + 0.45 * core);
       gl_FragColor = vec4(col * a * uGain, a);
     }`,

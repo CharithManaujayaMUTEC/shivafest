@@ -30,7 +30,7 @@ export default function Story() {
   const [active, setActive] = useState(0)
   const zoom = useSpring(STORY[0].zoom, { stiffness: 40, damping: 18 })
   const enter = (i) => { setActive(i); zoom.set(STORY[i].zoom) }
-  const scale = useTransform(zoom, [0, 1], [1, 1.85])
+  const scale = useTransform(zoom, [0, 1], [1, 2.7])
   const glow = useTransform(zoom, [0, 1], [0.35, 1])
   // slow drift over the whole story
   const { scrollYProgress } = useScroll({ target: body, offset: ['start end', 'end start'] })

@@ -5,7 +5,8 @@ import { EffectComposer, Bloom, Vignette, ToneMapping } from '@react-three/postp
 import { ToneMappingMode } from 'postprocessing'
 import { SceneCtx, activity, smooth } from './util.js'
 import { isLow } from './quality.js'
-import { Sky, Terrain, Palms, MainStage, Crowd, Puja, DanceStage, Sunrise, Food, Vip, Gate, Paths, Pins, CameraRig, Fireworks } from './parts.jsx'
+import { Sky, Terrain, MainStage, Crowd, Puja, DanceStage, Sunrise, Paths, Pins, CameraRig, Fireworks } from './parts.jsx'
+import { Gate, Food, Vip, Palms } from './detail.jsx'
 
 const LOW = isLow()
 

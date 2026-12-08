@@ -3,7 +3,7 @@
   --fire: #3b5bdb; --turmeric: #a9c1ff; --blue: #1f2f6b; --pink: #dbe5ff;
   --gold: var(--turmeric); --saffron: var(--fire); --violet: var(--blue); --rose: var(--pink);
   --line: rgba(225, 232, 255, .14);
-  --display: 'Cinzel', 'Noto Serif Tamil', Georgia, serif; --body: 'Manrope', 'Anek Tamil', system-ui, sans-serif; --tamil: 'Noto Serif Tamil', 'Anek Tamil', serif;
+  --display: 'Baloo Thambi 2', 'Anek Tamil', system-ui, sans-serif; --body: 'Nunito', 'Baloo Thambi 2', system-ui, sans-serif; --tamil: 'Baloo Thambi 2', 'Anek Tamil', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); scroll-behavior: auto; }
@@ -216,7 +216,7 @@ h2 em, .big em { color: var(--fire); }
 @media (max-width: 1020px) { .lang { margin-left: auto; margin-right: .4rem; } }
 
 /* Tamil mode: Tamil-capable type, no tracking, no duplicated Tamil subtitles */
-html[lang='ta'] { --display: 'Noto Serif Tamil', 'Anek Tamil', serif; --body: 'Anek Tamil', 'Manrope', sans-serif; }
+html[lang='ta'] { --display: 'Baloo Thambi 2', 'Anek Tamil', sans-serif; --body: 'Baloo Thambi 2', 'Nunito', sans-serif; }
 html[lang='ta'] body { line-height: 1.7; }
 html[lang='ta'] * { letter-spacing: 0 !important; text-transform: none !important; }
 html[lang='ta'] h2, html[lang='ta'] .h1-en, html[lang='ta'] .ph-title b, html[lang='ta'] .group h4, html[lang='ta'] .dance h4, html[lang='ta'] .tier h3, html[lang='ta'] .fact dd, html[lang='ta'] .zinfo h3, html[lang='ta'] .why-i h4, html[lang='ta'] .sub-h, html[lang='ta'] .pillar h4, html[lang='ta'] .open-roles li { font-weight: 800; line-height: 1.15; }
@@ -604,3 +604,44 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 h2 em, .finale h2 em, .sc-line em, .chapter p em { color: var(--turmeric); text-shadow: 0 0 28px rgba(80, 120, 255, .35); }
 .kicker { letter-spacing: .32em; }
 .sounds li:nth-child(4n+2) { color: #03050b; }
+
+/* ===== Rounded type (Baloo Thambi 2 + Nunito) ===== */
+h2, .h1-en, .sub-h, .sc-line, .story-title { letter-spacing: .01em; }
+h2 { font-weight: 700; line-height: 1.02; font-size: clamp(2.1rem, 5vw, 4.6rem); }
+.h1-en, .hero-copy.solo .h1-en { font-weight: 800; line-height: .95; }
+.hero-copy.solo .h1-en { font-size: clamp(3rem, 8.4vw, 8rem); }
+.story-title { font-size: clamp(1.9rem, 4.2vw, 3.8rem); line-height: 1.04; }
+.sc-line { font-weight: 700; line-height: 1.08; }
+.ch-head h3, .sm-place, .fact dd, .group h4, .pillar h4, .why-i h4, .dance h4, .tier h3, .thanks h3, .zinfo h3, .ph-title b, .open-roles li, .sounds li, .voice b, .marquee span, .tagline, .logo, .footer p, .cd b, .stat b, .group b, .ch-n, .why-i span, .clock-top b { font-weight: 700; }
+.marquee span { font-size: 1.3rem; }
+@media (max-width: 640px) { .hero-copy.solo .h1-en { font-size: clamp(2.6rem, 14vw, 4rem); } h2 { font-size: clamp(1.8rem, 8.4vw, 2.6rem); } }
+
+/* no rule before the section labels */
+.kicker::before, .join .kicker::before { content: none; display: none; }
+.kicker { gap: 0; }
+
+/* ===== Programme: dark blue night ===== */
+.program { background: radial-gradient(80% 60% at 20% 0%, #0f1d4a 0%, transparent 70%), linear-gradient(180deg, #060b1e, #081232 60%, #060b1e); color: var(--ink); }
+.program .kicker, .program .ta { color: var(--turmeric); } .program h2 em { color: var(--turmeric); }
+.program .bgword { -webkit-text-stroke-color: rgba(169, 193, 255, .14); }
+.nb-lbl { color: var(--mute); }
+.nightbar .ritual { background: #3b5bdb; } .nightbar .music { background: #1c2b66; box-shadow: inset 0 0 0 1px rgba(169, 193, 255, .18); } .nightbar .dawn { background: var(--turmeric); }
+.tl-line { background: rgba(169, 193, 255, .16); } .tl-line i { background: var(--turmeric); }
+.phase { background: rgba(14, 24, 58, .72); border-color: rgba(169, 193, 255, .14); color: var(--ink); box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .8); }
+.phase.open { box-shadow: 0 40px 80px -40px rgba(59, 91, 219, .75); border-color: rgba(169, 193, 255, .3); }
+.ph-time { color: var(--mute); } .ph-title em { color: var(--turmeric); } .ph-plus { color: var(--ink); } .phase.open .ph-plus { color: var(--turmeric); }
+.ph-body li { border-top-color: rgba(169, 193, 255, .1); color: #d5ddf3; } .ph-body time { color: var(--turmeric); }
+.ph-dot { box-shadow: 0 0 0 4px #070e26, 0 8px 22px -8px rgba(59, 91, 219, .8); } .phase.music .ph-dot { background: #24398a; }
+
+/* ===== Story map: whole island first, then push in ===== */
+.sm-frame { background: radial-gradient(70% 60% at 55% 45%, #0b1630, #050912); }
+.sm-pan { --w: min(100cqw, 66.667cqh); }
+
+/* stats: the counter sits inside <b>, keep it at the big number size */
+.stat b span { font-size: inherit; color: inherit; font-weight: inherit; }
+.stat b { font-size: clamp(2.8rem, 5.6vw, 5rem); line-height: 1; }
+.stat > span { display: block; margin-top: .5rem; font-size: .95rem; }
+.ch-n { color: var(--turmeric); -webkit-text-stroke: 0; opacity: .55; font-weight: 800; }
+/* kolam border keeps its own proportions so the loops stay round */
+.kolam-border { height: auto; aspect-ratio: 1200 / 80; opacity: .9; }
+.kolam-border.sep { margin-block: calc(min(1200px, 92vw) * -0.0333); }

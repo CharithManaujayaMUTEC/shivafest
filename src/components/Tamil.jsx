@@ -18,14 +18,26 @@ export function Trishul({ size = 22, color = 'currentColor' }) {
 
 // border kolam: two woven lines looping around rows of pulli (dots)
 export function KolamBorder({ color = 'var(--turmeric)', className = '' }) {
-  const W = 1200, n = 30, step = W / n
-  const wave = (ph) => { let d = `M0 40`; for (let i = 0; i <= n * 4; i++) { const x = (i / 4) * step, y = 40 + 26 * Math.sin((i / 4) * Math.PI + ph); d += ` L${x.toFixed(1)} ${y.toFixed(1)}` } return d }
+  // round, interlaced loops (sikku kolam) threaded on two smooth waves
+  const W = 1200, n = 24, step = W / n, A = 13, r = step * 0.36
+  const wave = (ph) => {
+    // smooth crest-to-trough curve: horizontal tangents at every turn
+    let d = `M0 ${(40 + A * Math.sin(ph)).toFixed(1)}`
+    for (let i = 0; i < n * 2; i++) {
+      const x0 = (i * step) / 2, x1 = ((i + 1) * step) / 2, k = (step / 2) * 0.36
+      const y0 = 40 + A * Math.sin(i * Math.PI + ph), y1 = 40 + A * Math.sin((i + 1) * Math.PI + ph)
+      d += ` C${(x0 + k).toFixed(1)} ${y0.toFixed(1)} ${(x1 - k).toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`
+    }
+    return d
+  }
+  const line = { stroke: color, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round', vectorEffect: 'non-scaling-stroke' }
   return (
     <svg className={`kolam-border ${className}`} viewBox={`0 0 ${W} 80`} preserveAspectRatio="none" aria-hidden>
-      {Array.from({ length: n }, (_, i) => (<circle key={i} cx={i * step + step / 2} cy="40" r="3.2" fill={color} />))}
-      {Array.from({ length: n + 1 }, (_, i) => (<circle key={'e' + i} cx={i * step} cy="40" r="1.6" fill={color} opacity=".5" />))}
-      <motion.path d={wave(0)} stroke={color} strokeWidth="2" fill="none" {...draw} transition={{ duration: 2.2, ease: 'easeInOut' }} />
-      <motion.path d={wave(Math.PI)} stroke={color} strokeWidth="2" fill="none" {...draw} transition={{ duration: 2.2, delay: 0.3, ease: 'easeInOut' }} />
+      {Array.from({ length: n }, (_, i) => (<motion.ellipse key={'l' + i} cx={i * step + step / 2} cy="40" rx={r} ry={r * 0.95} {...line} strokeWidth="1.6" opacity=".85" {...draw} transition={{ duration: 1.6, delay: 0.04 * i, ease: 'easeInOut' }} />))}
+      {Array.from({ length: n }, (_, i) => (<circle key={i} cx={i * step + step / 2} cy="40" r="3" fill={color} />))}
+      {Array.from({ length: n + 1 }, (_, i) => (<circle key={'e' + i} cx={i * step} cy="40" r="1.8" fill={color} opacity=".55" />))}
+      <motion.path d={wave(Math.PI / 2)} {...line} strokeWidth="1.4" opacity=".6" {...draw} transition={{ duration: 2.2, ease: 'easeInOut' }} />
+      <motion.path d={wave(-Math.PI / 2)} {...line} strokeWidth="1.4" opacity=".6" {...draw} transition={{ duration: 2.2, delay: 0.3, ease: 'easeInOut' }} />
     </svg>
   )
 }
