@@ -185,7 +185,7 @@ function Garland() {
       const R = strand ? 0.67 : 0.72, y = strand ? 1.58 - 0.34 * Math.pow(Math.abs(Math.sin(a * 1.5)), 0.7) : 1.0
       o.position.set(Math.sin(a) * R, y, Math.cos(a) * R); o.rotation.set(r() * 6, r() * 6, r() * 6)
       const jas = k % 5 === 4; o.scale.setScalar(jas ? 0.62 : 0.9 + r() * 0.25); o.updateMatrix(); m.setMatrixAt(i, o.matrix)
-      m.setColorAt(i, c.set(jas ? '#f5f1e6' : (k % 2 ? '#ff7b00' : '#ffb000')))
+      m.setColorAt(i, c.set(jas ? '#f5f1e6' : (k % 2 ? '#b8323a' : '#c9a45c')))
     }
     m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.userData.done = true
   }
@@ -235,7 +235,7 @@ function Prabhai({ R = 2.45, y = 1.95, z = -1.1 }) {
 function Petals({ n = LOW ? 36 : 90 }) {
   const ref = useRef()
   const geo = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0, -0.07); s.quadraticCurveTo(0.06, 0, 0, 0.07); s.quadraticCurveTo(-0.06, 0, 0, -0.07); const g = new THREE.ShapeGeometry(s, 8); return g }, [])
-  const st = useMemo(() => { const r = rng(9); return Array.from({ length: n }, () => ({ x: (r() - 0.5) * 9, y: r() * 7, z: (r() - 0.5) * 6 - 0.5, v: 0.25 + r() * 0.35, s: r() * 6, rx: r() * 6, ry: r() * 6, c: r() < 0.7 ? (r() < 0.5 ? '#ff7b00' : '#ffb000') : '#c3121b' })) }, [n])
+  const st = useMemo(() => { const r = rng(9); return Array.from({ length: n }, () => ({ x: (r() - 0.5) * 9, y: r() * 7, z: (r() - 0.5) * 6 - 0.5, v: 0.25 + r() * 0.35, s: r() * 6, rx: r() * 6, ry: r() * 6, c: r() < 0.7 ? (r() < 0.5 ? '#b8323a' : '#c9a45c') : '#c3121b' })) }, [n])
   const o = useMemo(() => new THREE.Object3D(), [])
   useFrame(({ clock }, dt) => {
     const m = ref.current; if (!m) return; const t = clock.elapsedTime
@@ -315,8 +315,8 @@ export default function Cosmos({ active = true }) {
   return (
     <Canvas frameloop={active ? 'always' : 'never'} shadows={!LOW} dpr={lite ? 1 : [1, 1.5]} camera={{ position: [0, 2.9, 11.4], fov: 34 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
       <PerformanceMonitor flipflops={1} onDecline={() => setLite(true)} onFallback={() => setLite(true)} />
-      <color attach="background" args={['#09090b']} />
-      <fog attach="fog" args={['#09090b', 11, 22]} />
+      <color attach="background" args={['#070a12']} />
+      <fog attach="fog" args={['#070a12', 11, 22]} />
       <ambientLight intensity={0.06} />
       <spotLight ref={key} position={[2.5, 7.5, 4]} angle={0.42} penumbra={0.9} intensity={70} color="#ffcf9a" castShadow={!lite} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0002} />
       <pointLight position={[0, 2.4, -1]} color="#ff6a1a" intensity={9} distance={7} />

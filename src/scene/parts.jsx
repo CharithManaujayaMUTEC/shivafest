@@ -156,7 +156,7 @@ export function Fireworks({ bursts = 6, per = 160 }) {
     return { geo: g, st: { vel: new Float32Array(N * 3), base: new Float32Array(N * 3), b: Array.from({ length: bursts }, () => ({ t: 99, life: 2.6 })), next: 0 } }
   }, [N, bursts])
   const glow = useMemo(() => glowTexture(), [])
-  const pal = useMemo(() => ['#ff4a1c', '#ffc21a', '#ff2e7e', '#fff1c4', '#7a8cff', '#ffc21a'].map((h) => C(h)), [])
+  const pal = useMemo(() => ['#b8323a', '#c9a45c', '#8fa3c8', '#e9edf3', '#5d74a0', '#c9a45c'].map((h) => C(h)), [])
   useFrame((_, dt) => {
     dt = Math.min(dt, 0.05)
     const { act, dawn } = S.current, p = geo.attributes.position.array, c = geo.attributes.color.array
@@ -261,12 +261,12 @@ function useLedTexture() {
       for (let i = 1; i < 9; i++) { g.beginPath(); g.arc(512, 440, i * 48, Math.PI, 0); g.stroke() }
       g.textAlign = 'center'; g.fillStyle = '#ffd68a'; g.shadowColor = '#ff9a2f'; g.shadowBlur = 24
       g.font = '800 118px "Anek Tamil", sans-serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
-      g.font = '400 64px Anton, sans-serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
-      g.font = '600 28px "Space Grotesk", sans-serif'; g.shadowBlur = 0; g.fillStyle = '#f5d9ff'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
+      g.font = '800 54px Cinzel, serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
+      g.font = '600 28px Manrope, sans-serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
       tex.needsUpdate = true
     }
     draw()
-    if (document.fonts) document.fonts.load('800 60px "Anek Tamil"').then(() => document.fonts.load('400 40px Anton')).then(draw).catch(() => {})
+    if (document.fonts) document.fonts.load('800 60px "Anek Tamil"').then(() => document.fonts.load('800 40px Cinzel')).then(draw).catch(() => {})
     return tex
   }, [])
 }
@@ -277,7 +277,7 @@ export function MainStage() {
   const led = useLedTexture()
   const beams = useRef([]), screenMat = useRef(), ring = useRef()
   const beamGeo = useMemo(() => { const g = new THREE.ConeGeometry(2.6, 46, 24, 1, true); g.rotateX(Math.PI); g.translate(0, 23, 0); return g }, [])
-  const cols = ['#ffbf5e', '#b57dff', '#5ee0ff', '#ff6fb0', '#ffbf5e', '#7dffb2', '#b57dff', '#5ee0ff']
+  const cols = ['#c9a45c', '#7d93b8', '#e9edf3', '#b8323a', '#c9a45c', '#9fb1cf', '#7d93b8', '#e9edf3']
   useFrame(({ clock }) => {
     const t = clock.elapsedTime, a = S.current.act.main
     beams.current.forEach((b, i) => {
@@ -316,7 +316,7 @@ export function MainStage() {
           <meshBasicMaterial color={c} transparent opacity={0.1} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} fog={false} />
         </mesh>
       ))}
-      <pointLight position={[3, 6, 0]} color="#b57dff" intensity={120} distance={26} />
+      <pointLight position={[3, 6, 0]} color="#7d93b8" intensity={120} distance={26} />
     </group>
   )
 }
@@ -335,7 +335,7 @@ export function Crowd({ count = 900 }) {
   }, [count])
   const dummy = useMemo(() => new THREE.Object3D(), [])
   useEffect(() => {
-    const cs = ['#f4efe6', '#e6a24a', '#d97a3a', '#f0c9e6', '#cfd9ff', '#f7e08a']
+    const cs = ['#e9edf3', '#e6a24a', '#d97a3a', '#f0c9e6', '#cfd9ff', '#f7e08a']
     data.forEach((d, i) => body.current.setColorAt(i, C(cs[i % cs.length])))
     body.current.instanceColor.needsUpdate = true
   }, [data])
