@@ -152,4 +152,27 @@ export default {
   'Tamil roots. Future sound.': 'தமிழ் வேர்கள். எதிர்கால இசை.', 'Play the vibe': 'இசையை இயக்கு', 'Pause': 'நிறுத்து',
   'Hip-hop': 'ஹிப்-ஹாப்', 'EDM': 'இடிஎம்', 'Rock': 'ராக்', 'Carnatic fusion': 'கர்நாடக ஃப்யூஷன்', 'Gaana': 'கானா', 'Parai': 'பறை', 'Techno': 'டெக்னோ', 'Folk': 'நாட்டுப்புறம்',
   'Tamil roots': 'தமிழ் வேர்கள்', 'Future sound': 'எதிர்கால இசை', 'By the sea': 'கடலோரம்', 'தமிழ்': 'தமிழ்', 'Live band': 'நேரடி இசைக்குழு',
+
+  // story
+  'The story': 'கதை', 'Ravana Lanka': 'இராவண இலங்கை', 'Trincomalee': 'திருகோணமலை', 'East coast · Sri Lanka': 'கிழக்குக் கரை · இலங்கை',
+  'The Story Behind *MAHA SHIVA RATHRI 2027* in Ravana Lanka': 'இராவண இலங்கையில் *மகா சிவராத்திரி 2027* இன் பின்னணிக் கதை',
+  'Ancient Lanka': 'பண்டைய இலங்கை', 'The devotee': 'பக்தன்', 'Kailash': 'கயிலாயம்', 'Thirukoneswaram': 'திருக்கோணேஸ்வரம்', 'A new era': 'புதிய யுகம்', 'The night': 'அந்த இரவு',
+  'Long before the modern world, the ancient island of Lanka was woven into legends of extraordinary kings, sacred knowledge, and divine devotion.': 'நவீன உலகம் தோன்றுவதற்கு நீண்ட காலத்துக்கு முன்பே, பண்டைய இலங்கைத் தீவு அசாதாரண மன்னர்கள், புனித ஞானம், தெய்வீக பக்தி ஆகியவற்றின் புராணங்களால் பின்னப்பட்டிருந்தது.',
+  'Among these legendary figures stood *King Ravana*, the mighty ruler of Lanka, remembered in Hindu tradition not only for his power, intelligence, and mastery of music, but also for his profound devotion to Lord Shiva.': 'அந்தப் புராண நாயகர்களில் ஒருவர் இலங்கையின் வலிமைமிக்க அரசன் *இராவணன்*. இந்து மரபில் அவர் தனது வலிமை, அறிவு, இசைத் தேர்ச்சிக்காக மட்டுமல்லாமல், சிவபெருமான் மீதான ஆழ்ந்த பக்திக்காகவும் நினைவுகூரப்படுகிறார்.',
+  "According to Hindu mythology, Ravana was one of Shiva's most passionate devotees.": 'இந்து புராணங்களின்படி, இராவணன் சிவனின் மிகத் தீவிரமான பக்தர்களில் ஒருவர்.',
+  'His devotion was so intense that it gave rise to one of the most celebrated hymns associated with Lord Shiva: the *Shiva Tandava Stotram*.': 'அவரது பக்தி மிகத் தீவிரமானதால், சிவபெருமானுடன் தொடர்புடைய மிகப் புகழ்பெற்ற துதிகளில் ஒன்றான *சிவ தாண்டவ ஸ்தோத்திரம்* பிறந்தது.',
+  "Tradition tells of Ravana's encounter with *Mount Kailash*, the sacred abode of Shiva. In a moment of immense pride, Ravana attempted to lift the mountain itself. Shiva effortlessly humbled the mighty king, and Ravana turned to heartfelt praise of the divine.": 'சிவனின் புனித உறைவிடமான *கயிலாய மலையுடன்* இராவணன் கொண்ட சந்திப்பை மரபு கூறுகிறது. பெரும் அகந்தையின் ஒரு கணத்தில், இராவணன் அந்த மலையையே தூக்க முயன்றார். சிவன் அந்த வலிமைமிக்க அரசனை எளிதில் அடக்கினார்; இராவணன் மனமுருகி இறைவனைப் போற்றத் தொடங்கினார்.',
+  "The powerful hymn traditionally attributed to Ravana celebrates Shiva's cosmic dance: the eternal rhythm of creation, preservation, destruction, and renewal.": 'இராவணன் இயற்றியதாக மரபு கூறும் அந்த வலிமையான துதி, சிவனின் பிரபஞ்ச நடனத்தைக் கொண்டாடுகிறது: படைத்தல், காத்தல், அழித்தல், புதுப்பித்தல் என்ற நித்திய தாளம்.',
+  'This legendary connection between Ravana and Shiva holds a special significance for Sri Lanka.': 'இராவணனுக்கும் சிவனுக்கும் இடையிலான இந்தப் புராணத் தொடர்பு இலங்கைக்குச் சிறப்பு முக்கியத்துவம் வாய்ந்தது.',
+  'On the eastern coast of the island, overlooking the Indian Ocean, stands the sacred *Thirukoneswaram Temple*.': 'தீவின் கிழக்குக் கரையில், இந்தியப் பெருங்கடலை நோக்கி, புனித *திருக்கோணேஸ்வரம் ஆலயம்* நிற்கிறது.',
+  'For centuries, this spiritual landmark has been associated with Shiva worship. Its temple traditions also preserve stories linking Ravana to devotion at this sacred site.': 'பல நூற்றாண்டுகளாக இந்த ஆன்மீகத் தலம் சிவ வழிபாட்டுடன் இணைந்துள்ளது. இந்தப் புனிதத் தலத்தில் இராவணனின் பக்தியைப் பற்றிய கதைகளையும் அதன் ஆலய மரபுகள் பாதுகாத்து வருகின்றன.',
+  'And it is here, in *Trincomalee*, that we bring this ancient inspiration into a new era.': 'இங்கே, *திருகோணமலையில்*தான், இந்தப் பண்டைய உத்வேகத்தை ஒரு புதிய யுகத்துக்குக் கொண்டு வருகிறோம்.',
+  'MAHA SHIVA RATHRI is envisioned as a monumental celebration of devotion, culture, music, dance, and spiritual unity.': 'மகா சிவராத்திரி, பக்தி, பண்பாடு, இசை, நடனம், ஆன்மீக ஒற்றுமை ஆகியவற்றின் மாபெரும் கொண்டாட்டமாகக் கருதப்படுகிறது.',
+  "Through traditional sacred chants, powerful live music, classical performances, contemporary artistic expression, and the energy of Shiva's cosmic dance, we seek to create an unforgettable experience.": 'பாரம்பரிய புனித மந்திரங்கள், சக்திவாய்ந்த நேரடி இசை, பாரம்பரிய நிகழ்ச்சிகள், சமகால கலை வெளிப்பாடு, சிவனின் பிரபஞ்ச நடனத்தின் ஆற்றல் ஆகியவற்றின் மூலம் மறக்க முடியாத ஓர் அனுபவத்தை உருவாக்க விரும்புகிறோம்.',
+  'From the legendary devotion of King Ravana to the timeless presence of Lord Shiva, the story of Lanka becomes the inspiration for a modern cultural celebration.': 'இராவணனின் புராண பக்தியிலிருந்து சிவபெருமானின் காலம் கடந்த இருப்பு வரை, இலங்கையின் கதை ஒரு நவீன பண்பாட்டுக் கொண்டாட்டத்துக்கான உத்வேகமாகிறது.',
+  'On the sacred night of Maha Shivaratri, as music rises and thousands gather beneath the night sky, we celebrate a connection that transcends generations.': 'மகா சிவராத்திரியின் புனித இரவில், இசை எழும்போது, ஆயிரக்கணக்கானோர் இரவு வானின் கீழ் கூடும்போது, தலைமுறைகளைக் கடந்த ஒரு பிணைப்பைக் கொண்டாடுகிறோம்.',
+  'From the land of Ravana, in devotion to Lord Shiva, *a timeless rhythm rises again.*': 'இராவணனின் மண்ணிலிருந்து, சிவபெருமானுக்கான பக்தியில், *காலம் கடந்த ஒரு தாளம் மீண்டும் எழுகிறது.*',
+  'The Eternal Rhythm of Devotion': 'பக்தியின் நித்திய தாளம்',
+  // finale
+  'The night begins': 'இரவு தொடங்குகிறது', 'Be there when the *drums* begin': '*மேளம்* முழங்கும்போது அங்கே இருங்கள்',
 }

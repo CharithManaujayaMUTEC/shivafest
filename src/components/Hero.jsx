@@ -51,10 +51,8 @@ export function Nav() {
 }
 
 export default function Hero({ onReady }) {
-  const { t } = useLang()
   const ref = useRef(null), vid = useRef(null)
   const [muted, setMuted] = useState(true)
-  const cd = useCountdown()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25])
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
@@ -76,28 +74,15 @@ export default function Hero({ onReady }) {
       </motion.div>
       <div className="hero-shade" />
       <Embers count={60} />
-      <motion.div className="hero-copy" style={{ opacity: fade, y: lift }}>
-        <motion.p className="eyebrow" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.6, duration: 1 }}>
-          {t('Trincomalee · Sri Lanka · 9 PM → 6 AM')}
-        </motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.75, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}>
-          <span className="h1-ta">மகா சிவராத்திரி</span>
-          <span className="h1-en"><Letters words={[['MAHA'], ['SHIVA', true], ['RATHI']]} delay={2.85} /></span>
-        </motion.h1>
-        <motion.p className="hero-date" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.1, duration: 1.2 }}><b>{t('6 March 2027')}</b><span>{t('Doors 9 PM')}</span></motion.p>
-        <motion.p className="tagline" initial={{ opacity: 0, rotate: -6 }} animate={{ opacity: 1, rotate: -1.5 }} transition={{ delay: 3, duration: 0.8 }}>{t('Tamil roots. Future sound.')}</motion.p>
-        <motion.div className="cd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.3, duration: 1 }}>
-          {cd.map(([l, v]) => (<div key={l}><b>{String(v).padStart(2, '0')}</b><small>{t(l)}</small></div>))}
-        </motion.div>
-        <motion.div className="cta" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.5, duration: 1 }}>
-          <button className="btn" onClick={() => goto('map')}>{t('Explore the festival in 3D')}</button>
-          <button className="btn ghost" onClick={() => goto('partner')}>{t('Partner with us')}</button>
-        </motion.div>
+      <motion.div className="hero-copy solo" style={{ opacity: fade, y: lift }}>
+        <h1 aria-label="Maha Shiva Rathi">
+          <span className="h1-en"><Letters words={[['MAHA'], ['SHIVA', true], ['RATHI']]} delay={2.7} /></span>
+        </h1>
       </motion.div>
-      <button className="sound" onClick={toggle} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
-        <span className={`eq ${muted ? '' : 'on'}`}><i /><i /><i /><i /></span>{t(muted ? 'Play the vibe' : 'Pause')}
+      <button className="sound solo" onClick={toggle} aria-label={muted ? 'Turn sound on' : 'Turn sound off'} title={muted ? 'Sound on' : 'Sound off'}>
+        <span className={`eq ${muted ? '' : 'on'}`}><i /><i /><i /><i /></span>
       </button>
-      <div className="scroll-cue"><span />{t('Scroll')}</div>
+      <div className="scroll-cue solo" aria-hidden><span /></div>
     </section>
   )
 }
@@ -141,5 +126,32 @@ export function Marquee() {
     <div className="marquee" aria-hidden>
       <motion.div ref={track} className="track" style={{ x }}>{[...w, ...w, ...w].map((x, i) => (<span key={i}>{t(x)}<i>✦</i></span>))}</motion.div>
     </div>
+  )
+}
+
+// closing call to action near the end of the page: everything that used to sit in the hero
+export function Finale() {
+  const { t, rich } = useLang()
+  const cd = useCountdown()
+  const fade = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' } }
+  return (
+    <section id="finale" className="finale section">
+      <div className="fin-media" aria-hidden><img src="/poster.jpg" alt="" loading="lazy" decoding="async" /></div>
+      <Embers count={40} />
+      <div className="wrap fin-copy">
+        <motion.p className="eyebrow" {...fade} transition={{ duration: 0.9 }}>{t('Trincomalee · Sri Lanka · 9 PM → 6 AM')}</motion.p>
+        <motion.p className="fin-ta" {...fade} transition={{ duration: 0.9, delay: 0.05 }}>மகா சிவராத்திரி</motion.p>
+        <motion.h2 {...fade} transition={{ duration: 1.1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}>{rich('Be there when the *drums* begin')}</motion.h2>
+        <motion.p className="hero-date" {...fade} transition={{ duration: 0.9, delay: 0.2 }}><b>{t('6 March 2027')}</b><span>{t('Doors 9 PM')}</span></motion.p>
+        <motion.p className="tagline" initial={{ opacity: 0, rotate: -6 }} whileInView={{ opacity: 1, rotate: -1.5 }} viewport={{ once: true }} transition={{ delay: 0.3, duration: 0.8 }}>{t('Tamil roots. Future sound.')}</motion.p>
+        <motion.div className="cd" {...fade} transition={{ duration: 0.9, delay: 0.35 }}>
+          {cd.map(([l, v]) => (<div key={l}><b>{String(v).padStart(2, '0')}</b><small>{t(l)}</small></div>))}
+        </motion.div>
+        <motion.div className="cta" {...fade} transition={{ duration: 0.9, delay: 0.45 }}>
+          <button className="btn" onClick={() => goto('map')}>{t('Explore the festival in 3D')}</button>
+          <button className="btn ghost" onClick={() => goto('partner')}>{t('Partner with us')}</button>
+        </motion.div>
+      </div>
+    </section>
   )
 }

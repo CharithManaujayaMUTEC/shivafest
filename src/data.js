@@ -177,3 +177,36 @@ export const ROLES = ['Musician / Instrumentalist', 'Vocalist', 'Dancer / Choreo
 export const NAV = [
   ['about', 'Vision'], ['map', '3D Map'], ['program', 'Programme'], ['lineup', 'Artists'], ['venue', 'Venue'], ['partner', 'Partners'], ['join', 'Join'],
 ]
+
+// The story (intro after the hero). `zoom` = how far the Lanka map pushes in on Trincomalee for that chapter.
+export const STORY_TITLE = 'The Story Behind *MAHA SHIVA RATHRI 2027* in Ravana Lanka'
+export const STORY = [
+  { n: 'I', name: 'Ancient Lanka', ta: 'பண்டைய இலங்கை', zoom: 0, p: [
+    'Long before the modern world, the ancient island of Lanka was woven into legends of extraordinary kings, sacred knowledge, and divine devotion.',
+    'Among these legendary figures stood *King Ravana*, the mighty ruler of Lanka, remembered in Hindu tradition not only for his power, intelligence, and mastery of music, but also for his profound devotion to Lord Shiva.',
+  ] },
+  { n: 'II', name: 'The devotee', ta: 'பக்தன்', zoom: 0, p: [
+    'According to Hindu mythology, Ravana was one of Shiva\'s most passionate devotees.',
+    'His devotion was so intense that it gave rise to one of the most celebrated hymns associated with Lord Shiva: the *Shiva Tandava Stotram*.',
+  ] },
+  { n: 'III', name: 'Kailash', ta: 'கயிலாயம்', zoom: 0.25, p: [
+    'Tradition tells of Ravana\'s encounter with *Mount Kailash*, the sacred abode of Shiva. In a moment of immense pride, Ravana attempted to lift the mountain itself. Shiva effortlessly humbled the mighty king, and Ravana turned to heartfelt praise of the divine.',
+    'The powerful hymn traditionally attributed to Ravana celebrates Shiva\'s cosmic dance: the eternal rhythm of creation, preservation, destruction, and renewal.',
+  ] },
+  { n: 'IV', name: 'Thirukoneswaram', ta: 'திருக்கோணேஸ்வரம்', zoom: 1, p: [
+    'This legendary connection between Ravana and Shiva holds a special significance for Sri Lanka.',
+    'On the eastern coast of the island, overlooking the Indian Ocean, stands the sacred *Thirukoneswaram Temple*.',
+    'For centuries, this spiritual landmark has been associated with Shiva worship. Its temple traditions also preserve stories linking Ravana to devotion at this sacred site.',
+  ] },
+  { n: 'V', name: 'A new era', ta: 'புதிய யுகம்', zoom: 0.8, p: [
+    'And it is here, in *Trincomalee*, that we bring this ancient inspiration into a new era.',
+    'MAHA SHIVA RATHRI is envisioned as a monumental celebration of devotion, culture, music, dance, and spiritual unity.',
+    'Through traditional sacred chants, powerful live music, classical performances, contemporary artistic expression, and the energy of Shiva\'s cosmic dance, we seek to create an unforgettable experience.',
+  ] },
+  { n: 'VI', name: 'The night', ta: 'அந்த இரவு', zoom: 0.1, p: [
+    'From the legendary devotion of King Ravana to the timeless presence of Lord Shiva, the story of Lanka becomes the inspiration for a modern cultural celebration.',
+    'On the sacred night of Maha Shivaratri, as music rises and thousands gather beneath the night sky, we celebrate a connection that transcends generations.',
+  ] },
+]
+export const STORY_CLOSE = 'From the land of Ravana, in devotion to Lord Shiva, *a timeless rhythm rises again.*'
+export const STORY_SIGN = 'The Eternal Rhythm of Devotion'
