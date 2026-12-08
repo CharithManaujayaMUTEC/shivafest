@@ -3,6 +3,7 @@
 export default {
   // nav / hero
   'Vision': 'நோக்கம்', '3D Map': '3D வரைபடம்', 'Programme': 'நிகழ்ச்சி', 'Artists': 'கலைஞர்கள்', 'Venue': 'இடம்', 'Partners': 'ஆதரவாளர்கள்', 'Join': 'இணைய',
+  'Sacred sites': 'புனிதத் தலங்கள்', 'Angampora': 'அங்கம்பொர', 'Future sound.': 'எதிர்கால இசை.',
   'Perform with us': 'எங்களுடன் நிகழ்த்துங்கள்',
   'Trincomalee · Sri Lanka · 9 PM → 6 AM': 'திருகோணமலை · இலங்கை · இரவு 9 → அதிகாலை 6',
   'A nine-hour sacred night of Tamil music, dance and devotion · from the first lamp at dusk to the sunrise over the Bay of Trincomalee.': 'ஒன்பது மணி நேர புனித இரவு · தமிழ் இசை, நடனம், பக்தி; அந்தியில் ஏற்றும் முதல் தீபம் முதல் திருகோணமலை விரிகுடாவில் சூரியன் உதிக்கும் வரை.',

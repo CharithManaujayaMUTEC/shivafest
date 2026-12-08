@@ -3,7 +3,7 @@ import { startMusic, stopMusic } from '../audio.js'
 import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame } from 'framer-motion'
 import { EVENT_START, NAV } from '../data.js'
 import { Embers } from './Common.jsx'
-import { useLang } from '../i18n.jsx'
+import { useLang, LANGS } from '../i18n.jsx'
 import { Trishul } from './Tamil.jsx'
 
 // data-saver or slow connections get the 720p encode (~0.2 MB instead of ~0.85 MB)
@@ -23,7 +23,7 @@ function useCountdown() {
 }
 
 export function Nav() {
-  const { t, lang, toggle } = useLang()
+  const { t, lang, setLang } = useLang()
   const [solid, setSolid] = useState(false), [open, setOpen] = useState(false), [hide, setHide] = useState(false), [on, setOn] = useState('')
   const { scrollYProgress } = useScroll()
   const prog = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
@@ -44,7 +44,9 @@ export function Nav() {
         {NAV.map(([id, label]) => (<button key={id} className={on === id ? 'on' : ''} onClick={() => go(id)}>{t(label)}</button>))}
       </nav>
       <button className="btn sm nav-cta" onClick={() => go('join')}>{t('Perform with us')}</button>
-      <button className="lang" onClick={toggle} aria-label="Switch language / மொழி மாற்று" title="English / தமிழ்"><span className={lang === 'en' ? 'on' : ''}>EN</span><span className={lang === 'ta' ? 'on' : ''}>த</span></button>
+      <div className="lang" role="group" aria-label="Language / மொழி / භාෂාව">
+        {LANGS.map((l) => (<button key={l.id} lang={l.id} className={lang === l.id ? 'on' : ''} aria-pressed={lang === l.id} title={l.label} onClick={() => setLang(l.id)}><span className="full">{l.label}</span><span className="short">{l.short}</span></button>))}
+      </div>
       <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
     </header>
   )
@@ -143,7 +145,7 @@ export function Finale() {
         <motion.p className="fin-ta" {...fade} transition={{ duration: 0.9, delay: 0.05 }}>மகா சிவராத்திரி</motion.p>
         <motion.h2 {...fade} transition={{ duration: 1.1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}>{rich('Be there when the *drums* begin')}</motion.h2>
         <motion.p className="hero-date" {...fade} transition={{ duration: 0.9, delay: 0.2 }}><b>{t('6 March 2027')}</b><span>{t('Doors 9 PM')}</span></motion.p>
-        <motion.p className="tagline" initial={{ opacity: 0, rotate: -6 }} whileInView={{ opacity: 1, rotate: -1.5 }} viewport={{ once: true }} transition={{ delay: 0.3, duration: 0.8 }}>{t('Tamil roots. Future sound.')}</motion.p>
+        <motion.p className="tagline" initial={{ opacity: 0, rotate: -6 }} whileInView={{ opacity: 1, rotate: -1.5 }} viewport={{ once: true }} transition={{ delay: 0.3, duration: 0.8 }}>{t('Future sound.')}</motion.p>
         <motion.div className="cd" {...fade} transition={{ duration: 0.9, delay: 0.35 }}>
           {cd.map(([l, v]) => (<div key={l}><b>{String(v).padStart(2, '0')}</b><small>{t(l)}</small></div>))}
         </motion.div>

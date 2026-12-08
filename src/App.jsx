@@ -5,6 +5,8 @@ import Hero, { Nav, Marquee, Finale } from './components/Hero.jsx'
 import Story from './components/Story.jsx'
 import { KolamBorder } from './components/Tamil.jsx'
 import MapSection from './components/MapSection.jsx'
+import SacredMap from './components/SacredMap.jsx'
+import Angampora from './components/Angampora.jsx'
 import { About, Program, Lineup, Venue, Partner, Join, Footer } from './components/Sections.jsx'
 
 export default function App() {
@@ -34,12 +36,14 @@ export default function App() {
       <main>
         <Hero onReady={() => setReady(true)} />
         <Story />
+        <SacredMap />
         <Marquee />
         <About />
         <KolamBorder className="sep" />
         <MapSection />
         <Program />
         <Lineup />
+        <Angampora />
         <Venue />
         <KolamBorder className="sep" color="var(--fire)" />
         <Partner />

@@ -62,7 +62,7 @@ h2 em, .big em { color: var(--fire); }
 .nav nav { display: flex; gap: 1.8rem; } .nav nav button { font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); position: relative; padding: .3rem 0; }
 .nav nav button::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 3px; width: 0; background: var(--fire); transition: width .25s; } .nav nav button:hover::after { width: 100%; }
 .burger { display: none; width: 40px; height: 40px; position: relative; } .burger i { position: absolute; left: 8px; right: 8px; height: 3px; background: #fff; } .burger i:first-child { top: 14px; } .burger i:last-child { top: 23px; }
-@media (max-width: 1020px) {
+@media (max-width: 1360px) {
   .burger { display: block; } .nav-cta { display: none; }
   .nav nav { position: fixed; inset: 0 0 0 auto; width: min(320px, 80vw); flex-direction: column; justify-content: center; gap: 1.6rem; padding: 2rem; background: var(--bg); border-left: 2px solid var(--ink); transform: translateX(100%); transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
   .nav nav.open { transform: none; } .nav nav button { font-size: 1.4rem; text-align: left; font-family: var(--display); }
@@ -213,7 +213,7 @@ h2 em, .big em { color: var(--fire); }
 .lang span { min-width: 34px; padding: .3rem .6rem; text-align: center; font-size: .78rem; font-weight: 700; color: var(--mute); transition: background .2s, color .2s; }
 .lang span.on { background: var(--turmeric); color: #000; }
 .lang span:last-child { font-family: var(--tamil); }
-@media (max-width: 1020px) { .lang { margin-left: auto; margin-right: .4rem; } }
+@media (max-width: 1360px) { .lang { margin-left: auto; margin-right: .4rem; } }
 
 /* Tamil mode: Tamil-capable type, no tracking, no duplicated Tamil subtitles */
 html[lang='ta'] { --display: 'Baloo Thambi 2', 'Anek Tamil', sans-serif; --body: 'Baloo Thambi 2', 'Nunito', sans-serif; }
@@ -407,7 +407,7 @@ body::after { mix-blend-mode: normal; opacity: .035; }
 @media (max-width: 640px) { .bgword { font-size: clamp(4.2rem, 24vw, 7rem); -webkit-text-stroke-width: 1px; } }
 
 /* ───────── Mobile / tablet nav: no transform or blur on the bar (both trap the fixed slide-out menu inside it) ───────── */
-@media (max-width: 1020px) {
+@media (max-width: 1360px) {
   .nav, .nav.solid { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; transition: top .5s var(--ease), background .4s, padding .4s, border-color .4s; top: 0; }
   .nav.solid { background: rgba(3, 5, 11, .94); }
   .nav.hide { transform: none; top: -96px; }
@@ -664,3 +664,104 @@ html, body, button, input, select, textarea { font-family: var(--body); font-opt
 .bgword { font-family: var(--tamil); }
 body { font-weight: 500; }
 p, li, dd, label { font-weight: 500; }
+
+/* ===== Sinhala ===== */
+html[lang='si'] { --display: 'Noto Serif Sinhala', 'Bodoni Moda', serif; --body: 'Noto Serif Sinhala', 'Bodoni Moda', serif; }
+html[lang='si'] h2, html[lang='si'] .h1-en, html[lang='si'] .sc-line { line-height: 1.25; letter-spacing: 0; }
+html[lang='ta'] h2, html[lang='ta'] .sc-line { line-height: 1.25; }
+html[lang='si'] .kicker, html[lang='si'] .eyebrow, html[lang='si'] .nav nav button { letter-spacing: .04em; }
+
+/* ===== Language switcher: three separate options ===== */
+.lang { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--hair2); border-radius: 999px; background: rgba(0, 0, 0, .45); }
+.lang button { padding: .32rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: var(--mute); line-height: 1.2; transition: background .25s, color .25s; }
+.lang button[lang='ta'] { font-family: 'Noto Serif Tamil', serif; } .lang button[lang='si'] { font-family: 'Noto Serif Sinhala', serif; }
+.lang button:hover { color: var(--ink); }
+.lang button.on { background: var(--turmeric); color: #03050b; }
+.lang .short { display: none; }
+@media (max-width: 1500px) { .lang .full { display: none; } .lang .short { display: inline; } .lang button { min-width: 32px; padding: .3rem .5rem; } }
+.nav nav { gap: clamp(.9rem, 1.4vw, 1.8rem); }
+.nav nav button { letter-spacing: .1em; }
+
+/* ===== Sacred Lanka map ===== */
+.sacred { background: radial-gradient(70% 50% at 25% 40%, rgba(31, 47, 107, .35), transparent 70%); }
+.sa-intro, .ang-intro { color: var(--mute); max-width: 52ch; font-size: 1.05rem; margin-top: -.4rem; }
+.sa-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2.6rem; align-items: start; }
+.sa-map { position: sticky; top: 90px; border: 1px solid var(--hair2); border-radius: 28px; background: radial-gradient(80% 60% at 55% 45%, #0b1838, #050912); padding: 1.2rem; overflow: hidden; }
+.sa-map svg { display: block; width: 100%; height: auto; max-height: 74vh; margin-inline: auto; overflow: visible; }
+.sa-glow { fill: none; stroke: rgba(110, 150, 255, .35); stroke-width: 10; filter: blur(8px); }
+.sa-land { stroke: rgba(190, 210, 255, .75); stroke-width: 1.6; stroke-linejoin: round; }
+.sp { cursor: pointer; transition: opacity .3s; outline: none; }
+.sp-hit { fill: transparent; }
+.sp-mark { stroke: #03050b; stroke-width: 2; transition: all .3s var(--ease); }
+.sp.shiva .sp-mark { fill: #a9c1ff; } .sp.ravana .sp-mark { fill: #e8ecf8; }
+.sp-fest { fill: none; stroke: #a9c1ff; stroke-width: 1.4; stroke-dasharray: 2 3; }
+.sp-ring { fill: rgba(169, 193, 255, .14); stroke: #dbe5ff; stroke-width: 1.4; animation: spPulse 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spPulse { 0% { transform: scale(.6); opacity: 1 } 100% { transform: scale(1.8); opacity: 0 } }
+.sp.on .sp-mark { stroke: #fff; } .sp:hover .sp-mark, .sp:focus-visible .sp-mark { stroke: #fff; }
+.sp.dim { opacity: .18; pointer-events: none; }
+.sa-key { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; justify-content: center; margin-top: .8rem; font-size: .78rem; color: var(--mute); }
+.sa-key span { display: inline-flex; align-items: center; gap: .45rem; }
+.sa-key i { width: 10px; height: 10px; display: inline-block; }
+.k-shiva { background: #a9c1ff; border-radius: 50%; } .k-ravana { background: #e8ecf8; transform: rotate(45deg); border-radius: 2px; } .k-fest { border: 1.4px dashed #a9c1ff; border-radius: 50%; width: 14px !important; height: 14px !important; }
+.sa-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sa-chips button { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--hair2); color: var(--ink); font-size: .9rem; font-weight: 600; transition: all .25s; }
+.sa-chips button small { font-size: .72rem; opacity: .6; }
+.sa-chips button.on { background: var(--turmeric); color: #03050b; border-color: var(--turmeric); }
+.sa-card { margin-top: 1.2rem; padding: clamp(1.3rem, 2.4vw, 2rem); border-radius: 24px; border: 1px solid var(--hair2); background: linear-gradient(160deg, rgba(20, 32, 76, .7), rgba(8, 12, 30, .8)); box-shadow: 0 40px 80px -50px rgba(59, 91, 219, .8); }
+.sa-kind { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--turmeric); }
+.sa-card h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.1; margin: .35rem 0 .2rem; }
+.sa-place { color: var(--mute); font-size: .88rem; }
+.sa-block { margin-top: 1.1rem; padding: .9rem 1rem .95rem; border-radius: 14px; border: 1px solid var(--hair); }
+.sa-block b { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: .18rem .55rem; border-radius: 999px; margin-bottom: .45rem; }
+.sa-block p { font-size: .98rem; line-height: 1.6; color: #dde4f6; }
+.sa-block.is-fact { background: rgba(169, 193, 255, .06); } .sa-block.is-fact b { background: #a9c1ff; color: #03050b; }
+.sa-block.is-legend { border-style: dashed; } .sa-block.is-legend b { border: 1px dashed #e8ecf8; color: #e8ecf8; } .sa-block.is-legend p { font-style: italic; }
+.sa-block.is-legend.none p { font-style: normal; color: var(--mute); font-size: .88rem; }
+.sa-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-top: 1.2rem; }
+.sa-list button { width: 100%; display: flex; align-items: baseline; gap: .55rem; text-align: left; padding: .55rem .7rem; border-radius: 10px; color: var(--ink); font-size: .9rem; border: 1px solid transparent; transition: background .2s, border-color .2s; }
+.sa-list button:hover { background: rgba(169, 193, 255, .06); }
+.sa-list button.on { border-color: var(--hair2); background: rgba(169, 193, 255, .1); }
+.sa-list i { flex: none; width: 8px; height: 8px; transform: translateY(-1px); }
+.sa-list .shiva i { background: #a9c1ff; border-radius: 50%; } .sa-list .ravana i { background: #e8ecf8; transform: rotate(45deg); border-radius: 1px; }
+.sa-list small { margin-left: auto; color: var(--mute); font-size: .74rem; white-space: nowrap; }
+.sa-note { margin-top: 1rem; font-size: .82rem; color: var(--mute); font-style: italic; }
+@media (max-width: 900px) {
+  .sa-grid { grid-template-columns: 1fr; }
+  .sa-map { position: relative; top: 0; } .sa-map svg { max-height: 62vh; }
+  .sa-list { grid-template-columns: 1fr; }
+}
+
+/* ===== Angampora ===== */
+.angampora { background: radial-gradient(60% 50% at 85% 20%, rgba(59, 91, 219, .16), transparent 70%); }
+.ang-top { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+.ang-mark { width: clamp(110px, 16vw, 200px); color: #a9c1ff; opacity: .8; }
+.ang-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(1rem, 3vw, 2.5rem); margin-top: 2.4rem; align-items: start; }
+.ang-tabs { display: flex; flex-direction: column; gap: .4rem; }
+.ang-tabs button { display: flex; align-items: baseline; gap: 1rem; text-align: left; padding: 1rem 1.1rem; border-radius: 16px; border: 1px solid var(--hair); color: var(--mute); font-family: var(--display); font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 600; transition: all .3s var(--ease); }
+.ang-tabs button span { font-size: .8rem; color: var(--turmeric); font-family: var(--body); letter-spacing: .1em; }
+.ang-tabs button:hover { color: var(--ink); border-color: var(--hair2); }
+.ang-tabs button.on { color: var(--ink); background: linear-gradient(120deg, rgba(59, 91, 219, .35), rgba(20, 32, 76, .4)); border-color: rgba(169, 193, 255, .35); }
+.ang-panel { padding: clamp(1.3rem, 2.6vw, 2.2rem); border-radius: 24px; border: 1px solid var(--hair2); background: linear-gradient(160deg, rgba(20, 32, 76, .6), rgba(8, 12, 30, .8)); min-height: 100%; }
+.ang-panel h3 { font-family: var(--display); font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 700; line-height: 1.1; }
+.ang-wh { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 3.2rem 0 1.2rem; }
+.ang-weapons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; }
+.weapon { padding: 1.1rem 1rem; border-radius: 18px; border: 1px solid var(--hair2); background: rgba(14, 24, 58, .5); display: flex; flex-direction: column; gap: .25rem; }
+.weapon b { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+.weapon span { color: var(--mute); font-size: .85rem; }
+.weapon em { font-family: 'Noto Serif Sinhala', serif; font-style: normal; color: var(--turmeric); font-size: .9rem; opacity: .8; }
+@media (max-width: 1000px) { .ang-weapons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .ang-top { grid-template-columns: 1fr; } .ang-mark { display: none; }
+  .ang-grid { grid-template-columns: 1fr; }
+  .ang-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; } .ang-tabs button { flex: none; padding: .7rem .9rem; font-size: 1rem; }
+  .ang-weapons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.lang button > span { min-width: 0; padding: 0; background: none; color: inherit; font-size: inherit; font-family: inherit; border-radius: 0; }
+.lang button > span.short { display: none; } .lang button > span.full { display: inline; }
+@media (max-width: 1500px) { .lang button > span.full { display: none; } .lang button > span.short { display: inline; } }
+/* nav with nine links: keep each on one line, burger below 1360px */
+.logo { white-space: nowrap; }
+.nav nav button { white-space: nowrap; }
+@media (min-width: 1361px) { .nav nav { gap: clamp(.9rem, 1.3vw, 1.6rem); } .nav nav button { font-size: .74rem; letter-spacing: .1em; } }
+@media (max-width: 1640px) { .nav-cta { display: none; } }
+.sa-list button { min-width: 0; } .sa-list small { min-width: 0; max-width: 46%; overflow: hidden; text-overflow: ellipsis; }

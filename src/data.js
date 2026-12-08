@@ -153,7 +153,6 @@ export const ZONES = [
 ]
 
 export const PILLARS = [
-  { icon: '🔱', title: 'Tamil roots', text: 'A celebration of Tamil devotional arts · Bharatanatyam, bhajan, carnatic and folk traditions · passed on to a new generation.' },
   { icon: '🎶', title: 'Future sound', text: 'A 14-piece live band, eight vocalists and international guests moving from sacred chants to techno & rock devotionals.' },
   { icon: '🌅', title: 'By the sea', text: 'Held in Trincomalee, the ancient port of the Koneswaram temple, with a finale facing the sunrise over the sea.' },
   { icon: '🤝', title: 'Community', text: 'A stage for Tamil musicians, dancers and artists · and a night that brings communities together in devotion.' },
@@ -175,7 +174,7 @@ export const WHY = [
 export const ROLES = ['Musician / Instrumentalist', 'Vocalist', 'Dancer / Choreographer', 'Priest / Spiritual guide', 'Visual artist / Designer', 'Volunteer', 'Sponsor / Investor', 'Media / Press']
 
 export const NAV = [
-  ['about', 'Vision'], ['map', '3D Map'], ['program', 'Programme'], ['lineup', 'Artists'], ['venue', 'Venue'], ['partner', 'Partners'], ['join', 'Join'],
+  ['sacred', 'Sacred sites'], ['about', 'Vision'], ['map', '3D Map'], ['program', 'Programme'], ['lineup', 'Artists'], ['angampora', 'Angampora'], ['venue', 'Venue'], ['partner', 'Partners'], ['join', 'Join'],
 ]
 
 // The story (intro after the hero). `zoom` = how far the Lanka map pushes in on Trincomalee for that chapter.
