@@ -242,13 +242,13 @@ function useLedTexture() {
       g.strokeStyle = 'rgba(130, 162, 235,.18)'; g.lineWidth = 2
       for (let i = 1; i < 9; i++) { g.beginPath(); g.arc(512, 440, i * 48, Math.PI, 0); g.stroke() }
       g.textAlign = 'center'; g.fillStyle = '#9ab4ef'; g.shadowColor = '#7b9cea'; g.shadowBlur = 24
-      g.font = '800 118px "Anek Tamil", sans-serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
-      g.font = '800 64px "Baloo Thambi 2", sans-serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
-      g.font = '700 28px Nunito, sans-serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
+      g.font = '800 118px "Noto Serif Tamil", serif'; g.fillText('மகா சிவராத்திரி', 512, 190)
+      g.font = '700 64px "Bodoni Moda", serif'; g.fillText('MAHA SHIVA RATHI', 512, 290)
+      g.font = '600 28px "Bodoni Moda", serif'; g.shadowBlur = 0; g.fillStyle = '#dfe6f2'; g.fillText('TRINCOMALEE  ·  SRI LANKA', 512, 352)
       tex.needsUpdate = true
     }
     draw()
-    if (document.fonts) document.fonts.load('800 60px "Anek Tamil"').then(() => document.fonts.load('800 40px "Baloo Thambi 2"')).then(draw).catch(() => {})
+    if (document.fonts) document.fonts.load('800 60px "Noto Serif Tamil"').then(() => document.fonts.load('700 40px "Bodoni Moda"')).then(draw).catch(() => {})
     return tex
   }, [])
 }
